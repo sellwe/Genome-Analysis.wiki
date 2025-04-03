@@ -7,10 +7,11 @@ Our goal is to identify genes that are contributing to growth of the bacterium _
 ## Analyses and timeframe
 The tables shows the order of analysis, software used, the run time and the soft “deadlines”. In order to answer which genes are differentially expressed, and which are important for growth I have to: 
 
-● Have a genome. I will do DNA preprocessing, genome assembly, assembly evaluation and gene annotation. I will also do comparative genomics through synteny comparison of a neighbouring species. 
+● Have a genome. I will first do DNA pre-processing for the short reads (Illumina) followed by two genome assemblies, PacBio and NanoPore+Illumina. I will evaluate both assemblies with Qual, followed by gene Annotation of both. Then I will do comparative genomics through by aligning and comparing the two genomes using Act or MUMmerplot, followed by a synteny comparison of a neighbouring species, with either Act or MUMmerplot. This will tell me which of the two methods produced the best genome, which will be used as a reference genome going forward. 
 
-● Process and trim reads from RNA-seq data. Compare this to my genome through alignment.  Finally compare the gene expressions between the two groups.  
-The genome assembly deadline is flexible, especially since I’m doing NanoPore as well. I will try to be done with it and the annotations before 25/4. If I can manage, I will try to be done with Read Count, Differential Expression Analysis and Functional Enrichment Analysis by 14/5.
+● Compare the gene expression. I will process and trim reads from RNA-seq data. I will then map these to my reference genome using BWA, then idex and sort using SAMtools to be able to do the read counting. Finally compare the differential expressions between the serum and BHI with R-scripts. 
+
+The genome assembly deadline is flexible, especially since I’m doing the extra steps here as well. I will try to be done with it and the annotations before 25/4. If I can manage, I will try to be done with Read Count, Differential Expression Analysis and Functional Enrichment Analysis by 14/5.
 I will aim to be done with all software runs at least one week before the presentations. 
 
 Uppmax code uppmax2025-3-3 for Batch jobs is all that is needed. 
@@ -34,18 +35,15 @@ Deadline 7/4.
 
 Uppmax code: uppmax2025-3-3_2
 
-Spades is only a potential extra task. 
-
 Canu also trims and does quality assessment. 
 
 | Software          | Purpose                                      | Input | Output | Run Time | Cores |
 |-------------------|----------------------------------------------|-------|--------|----------|-------|
 | Canu              | Long read assembler. For PacBio.             | *.pacbio.fastq | canu_assembly.fasta | 4.5 h    | 1     |
-| Spades EXTRA STEP | Short + long reads. PacBio + Illumina | *.fastq | scaffolds.fasta | 2 h      | 1     |
-| Canu EXTRA STEP   | Long read assembler. For Nanopore.           | *.nanopore.fastq | canu_nano_assembly.fasta | 4.5 h?   | 1     |
-| Quast             | Quality control. Assembly evaluation.        | *.fasta | quast_report.html | 15 min   | 1     |
+| Spades EXTRA STEP | Short + long reads. NanoPore+ Illumina       | *.fastq | scaffolds.fasta | 2 h      | 1     |
+| Quast             | Quality control for both methods. Assembly evaluation.        | *.fasta | quast_report.html | 15 min   | 1     |
 
-### Gene Annotation. 
+### Gene Annotation 
 
 Deadline: 25/4. 
 
@@ -61,13 +59,16 @@ Deadline: 28/4.
 
 Uppmax code: uppmax2025-3-3_6
 
+Either compare my assembled genomes to each other, or to a reference genome. Can also be done before Gene Annotation. 
+
 | Software   | Purpose             | Input | Output | Run Time | Cores |
 |------------|---------------------|-------|--------|----------|-------|
-| MUMmerplot or Act | Align and visualize. Synteny? | *.fasta | PNG/PDF plots | 5 min    | 1     |
+| Act        | Align and visualize. Synteny? | *.fasta | PNG/PDF plots | 5 min    | 1     |
+| MUMmerplot EXTRA STEP | Align and visualize. Synteny? | *.fasta | PNG/PDF plots | 5 min    | 1     |
 
 ### RNA Trimming 
 
-Deadline: 2/5. 
+Deadline: 2/5 
 
 Uppmax code: uppmax2025-3-3_7
 
@@ -117,16 +118,6 @@ Uppmax code: uppmax2025-3-3_11
 | Software    | Purpose                                  | Input | Output |
 |-------------|------------------------------------------|-------|--------|
 | DESeq2 (R)  | Find significant expression diffs. Write script | counts.txt | DE_results.csv |
-
-### Functional Enrichment Analysis
-
-Deadline: 20/5. 
-
-Uppmax code: uppmax2025-3-3_11 (?) 
-
-| Software  | Purpose                              | Input | Output | Run Time |
-|-----------|--------------------------------------|-------|--------|----------|
-| rrvgo (R) | Gene Enrichment analysis. Write script | DE_results.csv | plots/*.png | 10 min   |
 
 ### Wiki 
 
