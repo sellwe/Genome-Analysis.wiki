@@ -131,11 +131,11 @@ Uppmax code: uppmax2025-3-3_12
 
 ## Data
 I will be working with both genomics data and transcriptomics data. 
-For the genome assembly I will be working with both short-read and long-read data. I will use Illumina data for the short-reads, and then both PacBio and NanoPore data for the long-reads and compare the two methods.  
+For the genome assembly I will be working with both short-read and long-read data. I will use Illumina short-read data, and both PacBio and NanoPore long reads data.
 
 [SRA Links for BioProject (Select 362318) - SRA - NCBI](https://www.ncbi.nlm.nih.gov/sra?LinkName=bioproject_sra_all&from_uid=362318) 
 
-The metadata is saved in a .csv file. 
+The metadata for the transcriptomic data is saved in an excel sheet for now. 
 The data in uppmax is accessible from:
 /proj/uppmax2025-3-3/Genome_Analysis/1_Zhang_2017
 on command-line, containing both the genomics data and the transcriptomics data. 
