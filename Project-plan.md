@@ -1,5 +1,3 @@
-# Project plan
-
 ## Aim
 
 The bacteria _Enterococcus faecium (E. Faecium)_ is a gut bacterium in humans. In hospital patients with lowered immune systems, it has potential to cross into the bloodstream, causing blood infections. Several strains of _E. faecium_ has also accumulated several resistances to antibiotics, making infections hard to combat. We are going to work with genetic data from E. faecium strain E745, which is resistant to ampicillin and vancomycin. 
