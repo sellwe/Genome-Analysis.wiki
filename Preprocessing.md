@@ -16,6 +16,8 @@ Sequence length | 90
 
 %GC | 37
 
+![image](https://github.com/user-attachments/assets/4eff9971-96ca-4d2f-b791-ca488669c470)
+
 
 Filename | E745-1_2.fq.gz
 
@@ -31,6 +33,8 @@ Sequence length | 90
 
 %GC | 37
 
-Both of these seem fine. There is 0 adapter content in either, no overrepresented sequence in either. The second file dips slightly into the yellow for per base sequence quality
+![image](https://github.com/user-attachments/assets/a3f97aee-1c13-4c47-a4c4-515c2ccf5dbf)
 
-RNA 
+
+Both of these seem fine. There is 0 adapter content in either, no overrepresented sequence in either. The second file dips slightly into the yellow for per base sequence quality, but both fulfill the Q20 standard. I will not trim these sequences. 
+
