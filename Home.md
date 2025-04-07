@@ -7,3 +7,6 @@
 [Genome Assembly](https://github.com/sellwe/Genome-Analysis/wiki/Genome-Assembly)
 
 
+# Lab notes 
+
+[7th April]()
