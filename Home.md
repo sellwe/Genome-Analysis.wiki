@@ -1,10 +1,12 @@
 # Project plan
-[Project Plan()
+[Project Plan](https://github.com/sellwe/Genome-Analysis/wiki/Project-plan)
 
 # Analyses
 
-## Preprocessing
+## Pre-processing
+[Pre-processing](https://github.com/sellwe/Genome-Analysis/wiki/Preprocessing)
 
 ## Genome Assembly
+[Genome Assembly](https://github.com/sellwe/Genome-Analysis/wiki/Genome-Assembly)
 
 
