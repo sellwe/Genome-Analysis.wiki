@@ -18,7 +18,7 @@ Uppmax code uppmax2025-3-3 for Batch jobs is all that is needed.
 
 ### DNA preprocessing 
 
-Deadline 7/4. 
+Deadline 9/4. 
 
 Uppmax code: uppmax2025-3-3_2
 
@@ -31,7 +31,7 @@ FastQC only for Illumina (short reads)
 
 ### Genome Assembly 
 
-Deadline 7/4. 
+Deadline 16/4. 
 
 Uppmax code: uppmax2025-3-3_2
 
