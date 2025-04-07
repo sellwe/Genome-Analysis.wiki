@@ -1,7 +1,9 @@
 Workflow/Lab-book
 
 7/4
+
 DNA preprocessing:
+
 FastQC for Illumina reads. Two Illumina DNA-files in /proj/uppmax2025-3-3/Genome_Analysis/1_Zhang_2017/genomics_data/Illumina:
 
 E745-1.L500_SZAXPI015146-56_1_clean.fq.gz and 
@@ -19,3 +21,26 @@ With:
 
 Shortening their names to E735-1_x.fq.gz
 
+Genome Assembly
+
+Created softlinks for the PacBio-reads for the standard assembly.
+
+5 files locaded in /proj/../Pacbio:
+
+m131023_233432_42174_c100519312550000001823081209281335_s1_X0.1.subreads.fastq.gz
+
+m131023_233432_42174_c100519312550000001823081209281335_s1_X0.2.subreads.fastq.gz
+
+m131023_233432_42174_c100519312550000001823081209281335_s1_X0.3.subreads.fastq.gz
+
+m131024_200535_42174_c100563672550000001823084212221342_s1_p0.1.subreads.fastq.gz
+
+m131024_200535_42174_c100563672550000001823084212221342_s1_p0.2.subreads.fastq.gz
+
+m131024_200535_42174_c100563672550000001823084212221342_s1_p0.3.subreads.fastq.gz
+
+/proj/uppmax2025-3-3/Genome_Analysis/1_Zhang_2017/genomics_data/PacBio
+
+[sebase@rackham3 pacbio]$ ln -s /proj/uppmax2025-3-3/Genome_Analysis/1_Zhang_2017/genomics_data/PacBio/m131023_233432_*.subreads.fastq.gz .
+
+[sebase@rackham3 pacbio]$ ln -s /proj/uppmax2025-3-3/Genome_Analysis/1_Zhang_2017/genomics_data/PacBio/m131024_200535_*.subreads.fastq.gz .
