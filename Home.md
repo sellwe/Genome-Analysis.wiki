@@ -1,4 +1,4 @@
-[# Project Plan](https://github.com/sellwe/Genome-Analysis/wiki/Project-plan)
+[Project Plan](https://github.com/sellwe/Genome-Analysis/wiki/Project-plan)
 
 # Analyses
 
