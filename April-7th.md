@@ -59,3 +59,8 @@ m131024_200535_42174_c100563672550000001823084212221342_s1_p0.3.subreads.fastq.g
 [sebase@rackham3 pacbio]$ ln -s /proj/uppmax2025-3-3/Genome_Analysis/1_Zhang_2017/genomics_data/PacBio/m131024_200535_*.subreads.fastq.gz .
 
 I created the sbatch file and started the job
+
+/home/sebase/Genome-Analysis/code/02_genome_assembly/pacbio
+[sebase@rackham3 pacbio]$ sbatch sbatch_pacbio_canu.sh
+
+Worked on third try i think, i will let it run and see, and then push the file 
