@@ -2,7 +2,7 @@ Workflow/Lab-book
 
 7/4
 
-DNA preprocessing:
+**DNA preprocessing**:
 
 FastQC for Illumina reads. Two Illumina DNA-files in /proj/uppmax2025-3-3/Genome_Analysis/1_Zhang_2017/genomics_data/Illumina:
 
@@ -21,7 +21,14 @@ With:
 
 Shortening their names to E735-1_x.fq.gz
 
-Genome Assembly
+I created the SBatch-script "run_fastqc_extra.sh" in /home/sebase/Genome-Analysis/code/01_preprocessing and ran it. 
+
+fastqc /home/sebase/Genome-Analysis/data/raw_data/genomic/illumina/E745-1_{1,2}.fq.gz \
+  -o /home/sebase/Genome-Analysis/analyses/01_preprocessing/
+
+which hopefully will end up in my analyses folder
+
+**Genome Assembly**
 
 Created softlinks for the PacBio-reads for the standard assembly.
 
