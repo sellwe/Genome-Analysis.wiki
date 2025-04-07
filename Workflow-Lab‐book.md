@@ -26,7 +26,13 @@ I created the SBatch-script "run_fastqc_extra.sh" in /home/sebase/Genome-Analysi
 fastqc /home/sebase/Genome-Analysis/data/raw_data/genomic/illumina/E745-1_{1,2}.fq.gz \
   -o /home/sebase/Genome-Analysis/analyses/01_preprocessing/
 
-which hopefully will end up in my analyses folder
+which hopefully will end up in my analyses folder.
+
+Errors:
+
+These two files in code are wrong fastqc_sebase.9891627.out  fastqc_sebase.9891651.out. FastQC is capitalized like this. 
+
+Last one was a success, gave me the files: E745-1_1_fastqc.html  E745-1_1_fastqc.zip  E745-1_2_fastqc.html  E745-1_2_fastqc.zip
 
 **Genome Assembly**
 
