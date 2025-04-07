@@ -1,18 +1,36 @@
 DNA-short reads (Illumina short reads for the Illumina/Nanopore extra step) 
 
-<html>
-<body>
-<!--StartFragment-->
-Filename | E745-1_2.fq.gz
--- | --
+Output from the .html files: 
+
+Filename | E745-1_1.fq.gz
+
 File type | Conventional base calls
+
 Encoding | Illumina 1.5
+
 Total Sequences | 1666667
+
 Sequences flagged as poor quality | 0
+
 Sequence length | 90
+
 %GC | 37
 
-<!--EndFragment-->
-</body>
-</html>
+
+Filename | E745-1_2.fq.gz
+
+File type | Conventional base calls
+
+Encoding | Illumina 1.5
+
+Total Sequences | 1666667
+
+Sequences flagged as poor quality | 0
+
+Sequence length | 90
+
+%GC | 37
+
+Both of these seem fine. There is 0 adapter content in either, no overrepresented sequence in either. The second file dips slightly into the yellow for per base sequence quality
+
 RNA 
