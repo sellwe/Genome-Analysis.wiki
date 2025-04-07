@@ -34,6 +34,10 @@ These two files in code are wrong fastqc_sebase.9891627.out  fastqc_sebase.98916
 
 Last one was a success, gave me the files: E745-1_1_fastqc.html  E745-1_1_fastqc.zip  E745-1_2_fastqc.html  E745-1_2_fastqc.zip
 
+Downloaded the -html files with:
+
+PS C:\Users\Sebas> scp sebase@rackham.uppmax.uu.se:/home/sebase/Genome-Analysis/analyses/01_preprocessing/*.html C:\Users\Sebas\Downloads
+
 **Genome Assembly**
 
 Created softlinks for the PacBio-reads for the standard assembly.
