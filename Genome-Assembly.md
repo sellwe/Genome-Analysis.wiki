@@ -1,3 +1,3 @@
-PacBio long reads with Canu
+PacBio long reads with Canu.
 
 Illumina (short) + Nanopore (long) with Spades 
