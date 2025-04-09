@@ -14,3 +14,5 @@ Submitted batch job 9892159 on cluster snowy
 I got an issue where i cant open the file E745_R2_unpaired_trimmed.html. It instead open E745_R1_unpaired_trimmed.fq.gz. I will try to rerun fastqc only on R2 unpaired to try to fix this.
 
 I will need to push the spades script after performing Qual 
+
+Spades only took 25 min to run which seems suspicious
