@@ -9,6 +9,8 @@
 
 # Lab notes 
 
-[7th April](https://github.com/sellwe/Genome-Analysis/wiki/April-7th)
+- [7th April](https://github.com/sellwe/Genome-Analysis/wiki/April-7th)
 
-[8th April](https://github.com/sellwe/Genome-Analysis/wiki/April-8th)
+- [8th April](https://github.com/sellwe/Genome-Analysis/wiki/April-8th)
+
+- [9th April]()
