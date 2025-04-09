@@ -1,10 +1,10 @@
 DNA-short reads (Illumina short reads for the Illumina/Nanopore extra step) 
 
 Output from the .html files: 
+
 ![image](https://github.com/user-attachments/assets/45f60891-baba-4148-8f00-d92611f01c3d)
 
 ![image](https://github.com/user-attachments/assets/4eff9971-96ca-4d2f-b791-ca488669c470)
-
 
 ![image](https://github.com/user-attachments/assets/a2d503d1-4a0e-4cd8-84b0-f265a5360146)
 
@@ -31,8 +31,20 @@ Quality after trimming:
 
 ![image](https://github.com/user-attachments/assets/c6a7bdfd-b056-467f-ae02-c6ee50b7f574)
 
+![image](https://github.com/user-attachments/assets/fd83a223-821c-485b-ac4d-fdbc746de513)
+
+![image](https://github.com/user-attachments/assets/07d51bfd-a29b-4afc-b976-78c01f1ded9b)
+
+
 Now they look even better. We get a warning however: 
 
 ![image](https://github.com/user-attachments/assets/625f5a20-4aaf-4109-b483-fdb8329f8b92)
 
 But this is expected, as these are probably the trimmed fragments, leading to variable "Sequence Length Distribution" with a few fragments being 50-89 bp long instead of 90bp. This is due to the setting SLIDINGWINDOW:4:20 MINLEN:50. As the rest looked fine i will keep using these trimmed files going forward with the analysis. 
+
+But for R2_unpaired i get an additional error: 
+
+![image](https://github.com/user-attachments/assets/24be0c0e-bafd-4e1a-87c7-b5124b4a3244)
+
+It appears as if some tiles gave lower quality scores than the others, meaning that the imaging process on the flow cell tiles were inconsistent. But as the rest of the sequencing scores are overall of good quality, this shouldnt impact further analyses. And R2_unpaired also have alot fewer sequences (5896) as compared to the others, so it will not impact the spades assembly quality. And since the more data Spades get the better it will perform the assembly, i will move forward with all paired and unpaired trimmed sequences. 
+
