@@ -36,7 +36,7 @@ Quality after trimming:
 ![image](https://github.com/user-attachments/assets/07d51bfd-a29b-4afc-b976-78c01f1ded9b)
 
 
-Now they look even better. We get a warning however: 
+Now they look even better. We get a warning for all of the trimmed files however: 
 
 ![image](https://github.com/user-attachments/assets/625f5a20-4aaf-4109-b483-fdb8329f8b92)
 
@@ -46,5 +46,7 @@ But for R2_unpaired i get an additional error:
 
 ![image](https://github.com/user-attachments/assets/24be0c0e-bafd-4e1a-87c7-b5124b4a3244)
 
-It appears as if some tiles gave lower quality scores than the others, meaning that the imaging process on the flow cell tiles were inconsistent. But as the rest of the sequencing scores are overall of good quality, this shouldnt impact further analyses. And R2_unpaired also have alot fewer sequences (5896) as compared to the others, so it will not impact the spades assembly quality. And since the more data Spades get the better it will perform the assembly, i will move forward with all paired and unpaired trimmed sequences. 
+It appears as if some tiles gave lower quality scores than the others, meaning that the imaging process on the flow cell tiles were inconsistent. But as the rest of the sequencing scores are overall of good quality, this shouldnt impact further analyses. 
+
+And R2_unpaired also have alot fewer sequences (5896) as compared to the others, so it will not impact the spades assembly quality. And since the more data Spades get the better it will perform the assembly, i will move forward with all paired and unpaired trimmed sequences. 
 
