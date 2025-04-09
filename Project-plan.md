@@ -7,7 +7,7 @@ Our goal is to identify genes that are contributing to growth of the bacterium _
 ## Analyses and timeframe
 The tables shows the order of analysis, software used, the run time and the soft “deadlines”. In order to answer which genes are differentially expressed, and which are important for growth I have to: 
 
-● Have a genome. I will first do DNA pre-processing for the short reads (Illumina) followed by two genome assemblies, PacBio and NanoPore+Illumina. I will evaluate both assemblies with Qual, followed by gene Annotation of both. Then I will do comparative genomics through by aligning and comparing the two genomes using Act or MUMmerplot, followed by a synteny comparison of a neighbouring species, with either Act or MUMmerplot. This will tell me which of the two methods produced the best genome, which will be used as a reference genome going forward. 
+● Have a genome. I will first do DNA pre-processing for the short reads (Illumina) followed by two genome assemblies, PacBio and NanoPore+Illumina. I will evaluate both assemblies with Quast, followed by gene Annotation of both. Then I will do comparative genomics through by aligning and comparing the two genomes using Act or MUMmerplot, followed by a synteny comparison of a neighbouring species, with either Act or MUMmerplot. This will tell me which of the two methods produced the best genome, which will be used as a reference genome going forward. 
 
 ● Compare the gene expression. I will process and trim reads from RNA-seq data. I will then map these to my reference genome using BWA, then idex and sort using SAMtools to be able to do the read counting. Finally compare the differential expressions between the serum and BHI with R-scripts. 
 
