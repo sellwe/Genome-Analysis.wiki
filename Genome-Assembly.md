@@ -14,4 +14,6 @@ Untrimmed spades quality:
 
 ![image](https://github.com/user-attachments/assets/8b09e387-accb-44c9-b41e-9055f5ed1ca8)
 
+I will move forward with my Canu assembled Pacbio genome for further analysis
+
 
