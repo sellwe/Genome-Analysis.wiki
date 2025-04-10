@@ -93,9 +93,9 @@ indicate that a gene is expressed?
 
 34. Do you need a normalization step? What would you normalize against? Does DESeq do it?
 
-# To get a 5:
+## To get a 5:
 
-###- **Reads quality control**
+### - **Reads quality control**
 
 1. How is the quality of your data?
 
@@ -104,7 +104,7 @@ indicate that a gene is expressed?
 3. What can generate the “fails” in FastQC that you observe in your data? Can
 these cause any problems during subsequent analyses?
 
-### - ### Reads preprocessing
+### - **Reads preprocessing**
 
 4. How many reads have been discarded after trimming?
 
@@ -124,7 +124,7 @@ small or a large k-mer?
 
 assembly. What is this step doing?
 
-### - ### Annotation
+### - **Annotation**
 
 10. How many features of each kind are detected in your contigs? Do you detect
 the same number of features as the authors? How do they differ?
