@@ -42,6 +42,7 @@ Canu also trims and does quality assessment.
 | Canu              | Long read assembler. For PacBio.             | *.pacbio.fastq | canu_assembly.fasta | 4.5 h    | 1     |
 | Spades EXTRA STEP | Short + long reads. NanoPore+ Illumina       | *.fastq | scaffolds.fasta | 2 h      | 1     |
 | Quast             | Quality control for both methods. Assembly evaluation.        | *.fasta | quast_report.html | 15 min   | 1     |
+| MUMmerplot EXTRA STEP | Qual control. Align with ref. and visualize. | *.fasta | PNG/PDF plots | 5 min    | 1     |
 
 ### Gene Annotation 
 
@@ -63,8 +64,8 @@ Either compare my assembled genomes to each other, or to a reference genome. Can
 
 | Software   | Purpose             | Input | Output | Run Time | Cores |
 |------------|---------------------|-------|--------|----------|-------|
-| Act        | Align and visualize. Synteny? | *.fasta | PNG/PDF plots | 5 min    | 1     |
-| MUMmerplot EXTRA STEP | Align and visualize. Synteny? | *.fasta | PNG/PDF plots | 5 min    | 1     |
+| Act        | Align and visualize. Synteny | *.fasta | PNG/PDF plots | 5 min    | 1     |
+
 
 ### RNA Trimming 
 
