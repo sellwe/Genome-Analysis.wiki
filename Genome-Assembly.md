@@ -8,5 +8,10 @@ Illumina (short) + Nanopore (long) with Spades after trimming. Quality from Quas
 
 ![image](https://github.com/user-attachments/assets/2c158f42-2b2a-4913-b2bd-062560885b6f)
 
-It looks very bad compared to the Pacbio reads. The longest contig is very small, indicating that it hasnt captured the entire genome. I will try to rerun a new spades assembly on the raw, untrimmed data as they looked good to begin with. Hopefully that assembly will look better
+It looks very bad compared to the Pacbio reads. The longest contig is very small, indicating that it hasnt captured the entire genome. I will try to rerun a new spades assembly on the raw, untrimmed data as they looked good to begin with. Hopefully that assembly will look better.
+
+Untrimmed spades quality: 
+
+![image](https://github.com/user-attachments/assets/8b09e387-accb-44c9-b41e-9055f5ed1ca8)
+
 
