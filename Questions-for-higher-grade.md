@@ -2,8 +2,8 @@ Paper 1, 2, 4:
 DO NOT ANSWER: Q29 in section “to get a 4” and sections “Binning”, “Binning
 evaluation” and “Phylogenetic placement”. (removed)
 
-### To get a 4:
-- **Reads quality control**
+## To get a 4:
+### - **Reads quality control**
 
 1. What is the structure of a FASTQ file? How is the quality of the data stored in
 the FASTQ files and how are paired reads identified?
@@ -12,7 +12,7 @@ the FASTQ files and how are paired reads identified?
 
 3. What parameters are of interest when looking into read quality?
 
-- **Genome and Metagenome Assembly**
+###- **Genome and Metagenome Assembly**
 
 4. What does it mean to assemble genomic reads and what should the output be?
 
@@ -30,10 +30,9 @@ data?
 10. What does it mean that coverage of a genome is 98% at depth of 40X?
 
 11. Would you expect to see other letters than A, T, G, C in the DNA sequence of
-
 an assembly? If so, what would they mean?
 
-- **Assembly evaluation**
+###- **Assembly evaluation**
 
 12. What are the measures that we can use to summarize the quality of an
 assembly? Name and explain at least three.
