@@ -99,7 +99,7 @@ indicate that a gene is expressed?
 
 1. How is the quality of your data?
 
-2. How important is read preprocessing for downstream analyses and why?
+2. How important is read preprocessing for downstream analyses and why?**
 
 3. What can generate the “fails” in FastQC that you observe in your data? Can
 these cause any problems during subsequent analyses?
@@ -120,9 +120,7 @@ parameters, and why?
 8. What are the k-mers? What are the problems and benefits of choosing a
 small or a large k-mer?
 
-9. Some assemblers can include a read-correction step before doing the
-
-assembly. What is this step doing?
+9. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
 
 ### - **Annotation**
 
