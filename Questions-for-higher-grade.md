@@ -12,7 +12,7 @@ the FASTQ files and how are paired reads identified?
 
 3. What parameters are of interest when looking into read quality?
 
-###- **Genome and Metagenome Assembly**
+### - **Genome and Metagenome Assembly**
 
 4. What does it mean to assemble genomic reads and what should the output be?
 
@@ -32,7 +32,7 @@ data?
 11. Would you expect to see other letters than A, T, G, C in the DNA sequence of
 an assembly? If so, what would they mean?
 
-###- **Assembly evaluation**
+### - **Assembly evaluation**
 
 12. What are the measures that we can use to summarize the quality of an
 assembly? Name and explain at least three.
@@ -42,7 +42,7 @@ have caused the differences?
 
 14. Do you think your assembly is better/worse than the public one?
 
-- **Annotation**
+### - **Annotation**
 
 18. What is the difference between structural and functional annotation?
 
@@ -60,7 +60,7 @@ query/database do they use?
 23. How relevant is the output format that you choose?
 Phylogenetic placement
 
-- **Mapping**
+### - **Mapping**
 
 25. What are SAM files and what information can we find in them? How are BAM
 files different from SAM files and why do we always want to have BAM
@@ -83,7 +83,7 @@ data only from the read counts?
 counts per gene)? Are most genes expressed? How many counts would
 indicate that a gene is expressed?
 
-- **Expression analyses**
+### - **Expression analyses**
 
 31. If your expression results differ from those in the published article, why could it be?
 
@@ -93,9 +93,9 @@ indicate that a gene is expressed?
 
 34. Do you need a normalization step? What would you normalize against? Does DESeq do it?
 
-### To get a 5:
+# To get a 5:
 
-- **Reads quality control**
+###- **Reads quality control**
 
 1. How is the quality of your data?
 
@@ -104,7 +104,7 @@ indicate that a gene is expressed?
 3. What can generate the “fails” in FastQC that you observe in your data? Can
 these cause any problems during subsequent analyses?
 
-- ### Reads preprocessing
+### - ### Reads preprocessing
 
 4. How many reads have been discarded after trimming?
 
@@ -115,7 +115,7 @@ these cause any problems during subsequent analyses?
 7. What quality threshold did you choose for the leading/trailing/slidingwindow
 parameters, and why?
 
-- **Genome and Metagenome Assembly**
+### - **Genome and Metagenome Assembly**
 
 8. What are the k-mers? What are the problems and benefits of choosing a
 small or a large k-mer?
@@ -124,7 +124,7 @@ small or a large k-mer?
 
 assembly. What is this step doing?
 
-- ### Annotation
+### - ### Annotation
 
 10. How many features of each kind are detected in your contigs? Do you detect
 the same number of features as the authors? How do they differ?
@@ -132,21 +132,20 @@ the same number of features as the authors? How do they differ?
 11. How many genes are annotated as ‘hypothetical protein’? Why is that so?
 How would you tackle that problem?
 
-- **Binning evaluation**
+### - **Binning evaluation**
 
 12. What is the difference between the estimates of “contamination” and
 “heterogeneity”?
 
 13. Is it useful to have a rough ID of your assembled genome? Why?
 
-- **Homology search**
+### - **Homology search**
 
 14. What is the e-value and the bitscore? How do they relate to your database’s
 size? Do we expect low or high values of e-values and bitscores for the best
-
 blast matches?
 
-- ### Mapping
+### - **Mapping**
 
 15. What can cause mRNA reads not to map properly to genes in the
 chromosome? Do you expect this to differ between prokaryotic and eukaryotic
@@ -155,7 +154,7 @@ projects?
 16. Why can there be reads that don’t align to genes? How does that relate to the
 type of sequencing data you are mapping?
 
-**Expression analyses**
+### - **Expression analyses**
 
 17. What effect and implications does the p-value selection have on the
 expression results?
