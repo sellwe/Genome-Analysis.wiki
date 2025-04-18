@@ -16,4 +16,4 @@
 - [9th April](https://github.com/sellwe/Genome-Analysis/wiki/April-9th)
 
 # Questions for higher grade (4/5)
-- [Questions]()
+- [Questions](https://github.com/sellwe/Genome-Analysis/wiki/Questions-for-higher-grade)
