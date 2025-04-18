@@ -5,12 +5,48 @@ evaluation” and “Phylogenetic placement”. (removed)
 ## To get a 4:
 ### - **Reads quality control**
 
-1. What is the structure of a FASTQ file? How is the quality of the data stored in
-the FASTQ files and how are paired reads identified?
+**1. What is the structure of a FASTQ file? How is the quality of the data stored in**
+**the FASTQ files and how are paired reads identified?**
 
-2. What is read preprocessing?
+FASTQC files consists of 4 lines. For example: 
 
-3. What parameters are of interest when looking into read quality?
+[sebase@rackham1 illumina]$ zcat E745-1_1.fq.gz | head
+@FCC171FACXX:2:1101:2120:2201#CTTCCTCC/1
+TCCCATCTGTTTCTATTATACATAATCAACTTTTAAATAGCTACCTTTTTTTCATAATTTTTTTAAAAAAATGAAAGTTATCTAAGGTTA
++
+bbbeeeeegggggiiiiiiiiiihiihihiiiiihiiighiiiiiiiiiiihihihiiiiiiiggggdeccccccbcccddccecccccc
+
+"@FCC171FACXX:2:1101:2120:2201#CTTCCTCC/1" is the read identifier consisting of the header, the flowcell ID, information about the instrument and the barcode. The /1 signifies that it is the forward read of the paired ends. The other file consists of the reverse reads of the same paired read.  
+
+Next is the DNA sequence itself. 
+
+Next is the separator (+). 
+
+Lastly is the quality scores "b, e, g, i" and so on, where one letter corresponds to one base and its quality/error probability.   
+
+**2. What is read preprocessing?**
+
+Quality control and trimming of raw sequencing data. We check for the per-base quality, unusual GC-content, adapter contamination and duplicates from the PCR procedure. We used FastQC for the quality control. If we need to, we can trim the adapters and trim away low quality bases with something like Trimmomatic. 
+
+**3. What parameters are of interest when looking into read quality?**
+
+Per base sequence quality: We are looking at the Phred score of each position. The higher the score, the better. Usually a Phred score under 20 is unacceptable. 
+
+Per tile sequence quality: When we have Illumina reads we look at the average quality score per read from each flowcell. 
+
+Per sequence quality scores: We look at the average phred scores for the reads. 
+
+Per sequence CG-content: To see if we have the expected amount of CG content in the reads. 
+
+Per base N Content: The amount of ambigous/undetermined bases at each position. 
+
+Sequence Length Distribution: Look at the length of the reads. Should ideally be the same length (unless they are trimmed, then they might vary). 
+
+Sequence Duplication Levels: Looking at the amount of exact copies of reads. Can indicate amplification bias from the PCR-procedure. 
+
+Overrepresented sequences: Detects if a certain sequence appears too often among the reads. 
+
+Adapter Content: Looks at the percentage of reads that contains adapter content. We need to remove any trace of adapters before assembly. 
 
 ### - **Genome and Metagenome Assembly**
 
