@@ -50,7 +50,17 @@ Adapter Content: Looks at the percentage of reads that contains adapter content.
 
 ### - **Genome and Metagenome Assembly**
 
-4. What does it mean to assemble genomic reads and what should the output be?
+**4. What does it mean to assemble genomic reads and what should the output be?**
+
+We are putting together the short reads into a full genome (ideally), like putting together a puzzle. We are doing this using an assembler (I used Canu and Spades), which will find overlapping sequences in the reads and mere these into longer continous sequences (contigs). The output will be a fasta file of the contigs and/or scaffolds, and key metrics such as: 
+
+N50 = the length of the shortest contig (sorted longest to shortest) such that the sum covers 50% of the bases when adding the longest, 2nd longest etc., and 
+
+L50 = the nr of contigs needed to cover 50% of the genome. 
+
+Ideally the longest contig should be similar to the total genome size, indicating that we have assembled the entire genome in one sequence. The larger the N50 the better. Ideally it should be the the same as the largest contig. The lower the L50 the better, ideally it should be enough with 1. 
+
+But if we are expecting plasmids, we would have more than 1 contig. In this case we would ideally have the same number of contigs as the main genome + nr of plasmids. 
 
 5. What information can you get from the plots and reports given by the assembler (if you get any)?
 
@@ -165,13 +175,6 @@ the same number of features as the authors? How do they differ?
 
 11. How many genes are annotated as ‘hypothetical protein’? Why is that so?
 How would you tackle that problem?
-
-### - **Binning evaluation**
-
-12. What is the difference between the estimates of “contamination” and
-“heterogeneity”?
-
-13. Is it useful to have a rough ID of your assembled genome? Why?
 
 ### - **Homology search**
 
