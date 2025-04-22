@@ -18,4 +18,10 @@ Untrimmed spades quality:
 
 Still too many contigs, and the largest contig doesnt cover the genome. I will move forward with my Canu assembled Pacbio genome for further analysis
 
+### Alignment/Quality control with MUMmerplot
 
+I used this genome as a reference genome: https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_900447735.1/ and i aligned it to my Canu assembled genome using PacBio reads. I had to convert the .ps file and convert it to pdf using ps2pdf mummer_output.ps, adn downloading it to my local machine. The result from mummerplot: 
+
+![image](https://github.com/user-attachments/assets/79767ae3-2333-4a2c-9f58-e4ec487b9d43)
+
+The alignment looks good! There are several red diagonals indicating proper alignment with the reference, and a couple blue inverse diagonals which indicate that there are inversions to the reference genome. The scattered 
