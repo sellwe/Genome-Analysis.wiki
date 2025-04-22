@@ -6,6 +6,7 @@
 
 - [Genome Assembly](https://github.com/sellwe/Genome-Analysis/wiki/Genome-Assembly)
 
+- [Gene Annotation](https://github.com/sellwe/Genome-Analysis/wiki/Gene-Annotation)
 
 # Lab notes 
 
