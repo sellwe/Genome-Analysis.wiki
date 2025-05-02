@@ -8,7 +8,7 @@
 
 - [Gene Annotation](https://github.com/sellwe/Genome-Analysis/wiki/Gene-Annotation)
 
-- [Plasmid Identification (Extra step)](https://github.com/sellwe/Genome-Analysis/wiki/Plamsid-identification)
+- [Plasmid Identification (Extra step)](https://github.com/sellwe/Genome-Analysis/wiki/Plasmid-Identification)
 
 # Lab notes 
 
