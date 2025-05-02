@@ -42,10 +42,10 @@ tig 12:
 | tig00000009 | 24949  | 28     | plasmid pl6              | CP014535.1             |
 | tig00000012 | 4226   | 6      | plasmid pl6              | CP014535.1             |
 
-As expected i had some duplicate hits for the plasmids, but i managed to cover all 6 plasmids! I only picked the top hit from E475, and interestingly all of the entries has the same source, example for tig00000002: 
+As expected i had some duplicate hits for the plasmids, but all 6 plasmids where covered. I only picked the top hit from E475, and interestingly all of the entries has the same source, example for tig00000002: 
 
 ![image](https://github.com/user-attachments/assets/d981cd39-f3a1-4639-925f-95af84907473)
 
-Which is an entry form 2016 by the same authors that published my paper a year later. This further indicates to me that I managed to identify the correct plasmids. 
+Which is an entry form 2016 by the same authors that published my paper a year later. This further indicates to me that the assmbly managed to identify the correct plasmids. 
  
  
