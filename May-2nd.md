@@ -1,0 +1,1 @@
+As I couldnt manage to get my genome circular, I decided to scratch the Artemis extra step and instead do plasmid identification. The plasmid identification was a success. I will next divide my prokka result into each of the contigs and see how many CDS i have on each contig. If i have time after the base steps i can try and find functions of each plasmid as well. 
