@@ -63,7 +63,7 @@ Here we also see that the first contig is the chromosome, with most of the CDS (
 | tig00000004   | 14735    | 7      | 27  |
 
 **Total CDS:** 199 + 27 = 226  
-**Percent of CDS identified:** `226 / 221 ≈ 102.3%` 
+**Percent of CDS identified:** 226/221 ≈ 102.3%
 
 I got two fragments that together probably captured the entire plasmid 1. Maybe some overlap of the two since > 100%
 
@@ -73,7 +73,7 @@ I got two fragments that together probably captured the entire plasmid 1. Maybe 
 |---------------|----------|--------|-----|
 | tig00000005   | 40014    | 124    | 49  |
 
-**Percent of CDS identified:** `49 / 41 ≈ 119.5%`  
+**Percent of CDS identified:** 49/41 ≈ 119.5% 
 
 I think it captured the entire plasmid. It might have overpredicted the amount of CDS
 
@@ -83,7 +83,7 @@ I think it captured the entire plasmid. It might have overpredicted the amount o
 |---------------|----------|--------|-----|
 | tig00000008   | 15429    | 21     | 20  |
  
-**Percent of CDS identified:** `20 / 12 ≈ 166.7%`  
+**Percent of CDS identified:** 20/12 ≈ 166.7%  
 
 Large amount more CDS from my assembly 
 
@@ -93,7 +93,7 @@ Large amount more CDS from my assembly
 |---------------|----------|--------|-----|
 | tig00000007   | 16045    | 9      | 28  |
 
-**Percent of CDS identified:** `28 / 31 ≈ 90.3%`  
+**Percent of CDS identified:** 28/31 ≈ 90.3%  
 
 Almost full coverage. 
 
@@ -105,7 +105,7 @@ Almost full coverage.
 | tig00000006   | 15014    | 14     | 18  |
 
 **Total CDS:** 34 + 18 = 52  
-**Percent of CDS identified:** `52 / 68 ≈ 76.5%`  
+**Percent of CDS identified:** 52/68 ≈ 76.5%  
 
 Partial coverage. Might be fragmented or missing 
 
@@ -118,7 +118,7 @@ Partial coverage. Might be fragmented or missing
 | tig00000012   | 4226     | 6      | 5   |
 
 **Total CDS:** 32 + 5 = 37  
-**Percent of CDS identified:** `37 / 74 ≈ 50.0%`  
+**Percent of CDS identified:** 37/74 ≈ 50.0%  
 
 Partial coverage. Might be fragmented or missing. 
 
