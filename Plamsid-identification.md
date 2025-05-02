@@ -27,17 +27,19 @@ tig 9:
 
 
 tig 12: 
-![image](https://github.com/user-attachments/assets/a4f002c0-e507-4032-ac87-c8ef47942869)
+![image](https://github.com/user-attachments/assets/6d6f0f34-eed2-4ff6-a8dc-5ffb361eb5a4)
+
 
 | My contig   | Length | Reads | Top BLAST E475 hit name | GenBank Accession nr |
-|-------------|--------|--------|---------------------|------------------------|-----------|---------------|
-| tig00000002 | 199383 | 580    | plasmid pl1    | CP014530.1
-| tig00000003 | 22773  | 36     | plasmid pl5         | CP014534.1        
-| tig00000004 | 14735  | 7      | plasmid 4           | LR134108.1          
-| tig00000005 | 40014  | 124    | plasmid 2 | CP014531.1 | 99.98% | 100% | 
-| tig00000006 | 15014  | 14     | plasmid pl5 | CP014534.1 | 99.77% | 100% 
-| tig00000007 | 16045  | 9      | plasmid pl4 | CP014533.1 | 98.53% | 100% 
-| tig00000008 | 15429  | 21     | 
-| tig00000009 | 24949  | 28     |
-| tig00000012 | 4226   | 6      |
+|-------------|--------|--------|--------------------------|------------------------|
+| tig00000002 | 199383 | 580    | plasmid pl1              | CP014530.1             |
+| tig00000003 | 22773  | 36     | plasmid pl5              | CP014534.1             |
+| tig00000004 | 14735  | 7      | plasmid pl1              | CP014530.1             |
+| tig00000005 | 40014  | 124    | plasmid pl2              | CP014531.1             |
+| tig00000006 | 15014  | 14     | plasmid pl5              | CP014534.1             |
+| tig00000007 | 16045  | 9      | plasmid pl4              | CP014533.1             |
+| tig00000008 | 15429  | 21     | plasmid pl3              | CP014532.1             |
+| tig00000009 | 24949  | 28     | plasmid pl6              | CP014535.1             |
+| tig00000012 | 4226   | 6      | plasmid pl6              | CP014535.1             |
+ 
  
