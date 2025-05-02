@@ -51,6 +51,75 @@ Which is an entry form 2016 by the same authors that published my paper a year l
 If i sorted the .txt file in the prokka output to each contig i get the following:
 ![image](https://github.com/user-attachments/assets/10fa1d5c-9e3d-4972-ab99-011beb0023f3)
 
-Here we also see that the first contig is the chromosome, with most of the CDS (Coding DNA Sequence) are located, and all of the genes coding for rRNA, tRNA and tmRNA. The rest are the plasmids. Now the amount of CDS can be compared to the corresponding GenBank entries: 
+Here we also see that the first contig is the chromosome, with most of the CDS (Coding DNA Sequence) are located, and all of the genes coding for rRNA, tRNA and tmRNA. The rest are the plasmids. Now the amount of CDS identified by Prokka can be compared to the corresponding GenBank entries by simply using ctrl+f for "CDS". 
 
+## Plasmid Contig Summary 
+
+### pl1 (CP014530.1) — 221 CDS
+
+| My Contig     | Length   | Reads | CDS |
+|---------------|----------|--------|-----|
+| tig00000002   | 199383   | 580    | 199 |
+| tig00000004   | 14735    | 7      | 27  |
+
+**Total CDS:** 199 + 27 = 226  
+**Percent of CDS identified:** `226 / 221 ≈ 102.3%` 
+
+I got two fragments that together probably captured the entire plasmid 1. Maybe some overlap of the two since > 100%
+
+### pl2 (CP014531.1) — 41 CDS
+
+| My Contig     | Length   | Reads | CDS |
+|---------------|----------|--------|-----|
+| tig00000005   | 40014    | 124    | 49  |
+
+**Percent of CDS identified:** `49 / 41 ≈ 119.5%`  
+
+I think it captured the entire plasmid. It might have overpredicted the amount of CDS
+
+### pl3 (CP014532.1) — 12 CDS
+
+| My Contig     | Length   | Reads | CDS |
+|---------------|----------|--------|-----|
+| tig00000008   | 15429    | 21     | 20  |
  
+**Percent of CDS identified:** `20 / 12 ≈ 166.7%`  
+
+Large amount more CDS from my assembly 
+
+### pl4 (CP014533.1) — 31 CDS
+
+| My Contig     | Length   | Reads | CDS |
+|---------------|----------|--------|-----|
+| tig00000007   | 16045    | 9      | 28  |
+
+**Percent of CDS identified:** `28 / 31 ≈ 90.3%`  
+
+Almost full coverage. 
+
+### pl5 (CP014534.1) — 68 CDS
+
+| My Contig     | Length   | Reads | CDS |
+|---------------|----------|--------|-----|
+| tig00000003   | 22773    | 36     | 34  |
+| tig00000006   | 15014    | 14     | 18  |
+
+**Total CDS:** 34 + 18 = 52  
+**Percent of CDS identified:** `52 / 68 ≈ 76.5%`  
+
+Partial coverage. Might be fragmented or missing 
+
+
+### pl6 (CP014535.1) — 74 CDS
+
+| My Contig     | Length   | Reads | CDS |
+|---------------|----------|--------|-----|
+| tig00000009   | 24949    | 28     | 32  |
+| tig00000012   | 4226     | 6      | 5   |
+
+**Total CDS:** 32 + 5 = 37  
+**Percent of CDS identified:** `37 / 74 ≈ 50.0%`  
+
+Partial coverage. Might be fragmented or missing. 
+
+The amount of CDS on the plasmids are not perfectly correlated. Some of the plasmids are under/overrepresented in CDS compared to the GenBank entries. There might have been some miss-assembly where canu didnt put the fragments together into contigs properly. There are also a few contigs that were removed (contig 10 and 11 are "missing"). These might have information that would have complete the assortment. Prokka might also not have annotated these regions correctly. 
