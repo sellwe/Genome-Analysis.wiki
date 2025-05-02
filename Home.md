@@ -8,6 +8,8 @@
 
 - [Gene Annotation](https://github.com/sellwe/Genome-Analysis/wiki/Gene-Annotation)
 
+- [Plasmid Identification (Extra step)](https://github.com/sellwe/Genome-Analysis/wiki/Plamsid-identification)
+
 # Lab notes 
 
 - [April 7th](https://github.com/sellwe/Genome-Analysis/wiki/April-7th)
@@ -23,6 +25,8 @@
 - [April 25th](https://github.com/sellwe/Genome-Analysis/wiki/April-25th)
 
 - [April 28th](https://github.com/sellwe/Genome-Analysis/wiki/April-28th)
+
+- [May 2nd] (https://github.com/sellwe/Genome-Analysis/wiki/May-2nd)
 
 # Questions for higher grade (4/5)
 - [Questions](https://github.com/sellwe/Genome-Analysis/wiki/Questions-for-higher-grade)
