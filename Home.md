@@ -26,7 +26,7 @@
 
 - [April 28th](https://github.com/sellwe/Genome-Analysis/wiki/April-28th)
 
-- [May 2nd] (https://github.com/sellwe/Genome-Analysis/wiki/May-2nd)
+- [May 2nd](https://github.com/sellwe/Genome-Analysis/wiki/May-2nd)
 
 # Questions for higher grade (4/5)
 - [Questions](https://github.com/sellwe/Genome-Analysis/wiki/Questions-for-higher-grade)
