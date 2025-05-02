@@ -47,5 +47,10 @@ As expected i had some duplicate hits for the plasmids, but all 6 plasmids where
 ![image](https://github.com/user-attachments/assets/d981cd39-f3a1-4639-925f-95af84907473)
 
 Which is an entry form 2016 by the same authors that published my paper a year later. This further indicates to me that the assmbly managed to identify the correct plasmids. 
- 
+
+If i sorted the .txt file in the prokka output to each contig i get the following:
+![image](https://github.com/user-attachments/assets/10fa1d5c-9e3d-4972-ab99-011beb0023f3)
+
+Here we also see that the first contig is the chromosome, with most of the CDS (Coding DNA Sequence) are located, and all of the genes coding for rRNA, tRNA and tmRNA. The rest are the plasmids. Now the amount of CDS can be compared to the corresponding GenBank entries: 
+
  
