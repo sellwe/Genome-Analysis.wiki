@@ -1,4 +1,4 @@
-I sorted out the chromosome contig to create my contigs_plasmids.fasta file. I run each contig sequence in BLASTn in order to find homologs for my contigs/suspected plasmids. In my assembly i got a total of 11 contigs (1 chromosome), whereas the study identified 6 plasmids. My goal here is that my assembly managed to find all 6. I blasted against the nr/nt database, with the organism setting of "Enterococcus faecium plasmid (taxid:1352)". I am looking for the top result that is from "Enterococcus faecium strain E745". I have included screen shots of the top hits for each of my contigs below: 
+In my assembly i got 10 contigs, where 1 is the chromosome. I run each of the remaining 9 contigs in BLASTn in order to find homologs for these suspected plasmids. The study identified 6 plasmids so my hope here is that my contigs will cover these 6 plasmids. I blasted against the nr/nt database, with the organism setting of "Enterococcus faecium plasmid (taxid:1352)". I am looking for the top result that is from "Enterococcus faecium strain E745" in order to match my strain. I have included screen shots of the top hits for each of my contigs below: 
 
 tig 2:
 
@@ -41,5 +41,11 @@ tig 12:
 | tig00000008 | 15429  | 21     | plasmid pl3              | CP014532.1             |
 | tig00000009 | 24949  | 28     | plasmid pl6              | CP014535.1             |
 | tig00000012 | 4226   | 6      | plasmid pl6              | CP014535.1             |
+
+As expected i had some duplicate hits for the plasmids, but i managed to cover all 6 plasmids! I only picked the top hit from E475, and interestingly all of the entries has the same source, example for tig00000002: 
+
+![image](https://github.com/user-attachments/assets/d981cd39-f3a1-4639-925f-95af84907473)
+
+Which is an entry form 2016 by the same authors that published my paper a year later. This further indicates to me that I managed to identify the correct plasmids. 
  
  
