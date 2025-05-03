@@ -8,6 +8,8 @@
 
 - [Gene Annotation](https://github.com/sellwe/Genome-Analysis/wiki/Gene-Annotation)
 
+- [Comparative Genomics](https://github.com/sellwe/Genome-Analysis/wiki/Comparative-Genomics)
+
 - [Plasmid Identification (Extra step)](https://github.com/sellwe/Genome-Analysis/wiki/Plasmid-Identification)
 
 # Lab notes 
