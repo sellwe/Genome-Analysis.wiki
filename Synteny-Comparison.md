@@ -1,1 +1,1 @@
-To be done
+As I had so many issues with the Artemis program I will do a MUMmerplot for synteny comparison as well 
