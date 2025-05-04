@@ -41,5 +41,7 @@ Sequence duplication levels being bad is common for RNA data as some transcripts
 
 Overrepresented sequences could also be due to difference in expression, but could also be adapters remaining. 
 
+As trimming is part of our assignment i will run the reads in Trimmomatic. Hopefully it will make them slightly better, but re-trimming should keep most of the reads the same 
+
 
 
