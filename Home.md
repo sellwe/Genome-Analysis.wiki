@@ -12,6 +12,8 @@
 
 - [Plasmid Identification (Extra step)](https://github.com/sellwe/Genome-Analysis/wiki/Plasmid-Identification)
 
+-[RNA Pre-processing](https://github.com/sellwe/Genome-Analysis/wiki/RNA%E2%80%90preprocessing)
+
 # Lab notes 
 
 - [April 7th](https://github.com/sellwe/Genome-Analysis/wiki/April-7th)
