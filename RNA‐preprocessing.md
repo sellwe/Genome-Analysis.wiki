@@ -43,6 +43,8 @@ Overrepresented sequences could also be due to difference in expression, but cou
 
 As trimming is part of our assignment i will run the reads in Trimmomatic. Hopefully it will make them slightly better, but re-trimming should keep most of the reads the same. I used fairly strict trimming settings "ILLUMINACLIP:${ADAPTERS}:2:30:10 SLIDINGWINDOW:4:20 MINLEN:50". The trimmed reads removed a fair bit, seen in the "unpaired" entries. 
 
+I wouldnt say that the trimming made a huge difference (all of them are below, but a lot of scrolling). So i think I will continue with the "raw" trimmed data before my re-trimming in order to keep as much information as possible for the mapping. 
+
 ## FastQC results, after trimming
 
 ### BH
