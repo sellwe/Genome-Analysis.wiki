@@ -41,7 +41,59 @@ Sequence duplication levels being bad is common for RNA data as some transcripts
 
 Overrepresented sequences could also be due to difference in expression, but could also be adapters remaining. 
 
-As trimming is part of our assignment i will run the reads in Trimmomatic. Hopefully it will make them slightly better, but re-trimming should keep most of the reads the same 
+As trimming is part of our assignment i will run the reads in Trimmomatic. Hopefully it will make them slightly better, but re-trimming should keep most of the reads the same. I used fairly strict trimming settings "ILLUMINACLIP:${ADAPTERS}:2:30:10 SLIDINGWINDOW:4:20 MINLEN:50". The trimmed reads removed a fair bit, seen in the "unpaired" entries. 
+
+## FastQC results, after trimming
+
+### BH
+![image](https://github.com/user-attachments/assets/4c4db585-1cb2-42ef-8947-6d5670b2fe01)
+
+![image](https://github.com/user-attachments/assets/e0b7611b-848a-4525-8141-0be0f5a7a60f)
+
+![image](https://github.com/user-attachments/assets/2574da81-2bfe-439d-985d-586f19335d34)
+
+![image](https://github.com/user-attachments/assets/222f416b-abb4-4def-b7b3-54603a97a008)
+
+![image](https://github.com/user-attachments/assets/e18d94b3-48f7-4430-a011-546d0e27dabb)
+
+![image](https://github.com/user-attachments/assets/7690aa89-0e4f-41d8-aafd-35c220b7c281)
+
+![image](https://github.com/user-attachments/assets/e48c2e1f-0359-425f-b6e8-9c7e50b42a07)
+
+![image](https://github.com/user-attachments/assets/59b89f0e-ce34-4216-9443-d78fbd811174)
+
+![image](https://github.com/user-attachments/assets/94919eb9-4c2d-446b-98a7-906e958c4aef)
+
+![image](https://github.com/user-attachments/assets/01bba2db-1441-475d-9138-47f37e804ec2)
+
+![image](https://github.com/user-attachments/assets/c10ae518-a1c3-4849-907a-5ea392919795)
+
+![image](https://github.com/user-attachments/assets/151c21ca-a26d-4dfd-932d-059c48257d16)
+
+### Serum 
+![image](https://github.com/user-attachments/assets/71dfeade-20ad-4bc6-b59c-30ff46c9d6d2)
+
+![image](https://github.com/user-attachments/assets/977ecb10-bcff-4e49-89d7-e76af5cd57d5)
+
+![image](https://github.com/user-attachments/assets/71aca545-784f-4a1c-9a99-bd2a6f02188a)
+
+![image](https://github.com/user-attachments/assets/2abc1a30-cc10-438b-b76e-13ce2efb9ad4)
+
+![image](https://github.com/user-attachments/assets/9fcfae26-fc8d-47db-9c64-bd34c2fa1a85)
+
+![image](https://github.com/user-attachments/assets/70fc0dfd-d810-4827-82a7-98c57e684d67)
+
+![image](https://github.com/user-attachments/assets/990c92d2-f287-46d4-a8f3-fedd0be97d53)
+
+![image](https://github.com/user-attachments/assets/5920a6b4-1eb2-4548-94ea-571f2160d243)
+
+![image](https://github.com/user-attachments/assets/dfaae03e-3ea5-49e6-8e92-9d0cfc5c37d7)
+
+![image](https://github.com/user-attachments/assets/cb667182-e513-4a34-8245-4b8f476079fe)
+
+![image](https://github.com/user-attachments/assets/8f219183-7b59-4279-940b-7bb36bf97a06)
+
+![image](https://github.com/user-attachments/assets/59a2c136-a1d5-4346-837f-c9b7eff92630)
 
 
 
