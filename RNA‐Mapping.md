@@ -1,0 +1,1 @@
+I ran BWA on the raw "pre-trimmed" RNA data and my Canu assembly. 
