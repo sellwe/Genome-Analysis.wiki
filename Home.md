@@ -16,6 +16,8 @@
 
 - [RNA Pre-processing](https://github.com/sellwe/Genome-Analysis/wiki/RNA%E2%80%90preprocessing)
 
+-[RNA-Mapping](https://github.com/sellwe/Genome-Analysis/wiki/RNA%E2%80%90Mapping)
+
 # Lab notes 
 
 - [April 7th](https://github.com/sellwe/Genome-Analysis/wiki/April-7th)
