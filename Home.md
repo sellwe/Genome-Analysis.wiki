@@ -20,6 +20,8 @@
 
 - [Read Counting](https://github.com/sellwe/Genome-Analysis/wiki/Read-counting)
 
+- [Differential Expression Analysis](https://github.com/sellwe/Genome-Analysis/wiki/Differential-Expression-Analysis)
+
 # Lab notes 
 
 - [April 7th](https://github.com/sellwe/Genome-Analysis/wiki/April-7th)
