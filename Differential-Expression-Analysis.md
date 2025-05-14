@@ -1,4 +1,9 @@
-In the R dataframe, sorting by top log2foldchange i got these top results:
+Simple MAplot: 
+
+![image](https://github.com/user-attachments/assets/0f3209e0-dfe0-42cf-a672-c8b54899a8d7)
+
+
+In the R dataframe, sorting by top log2foldchange I got these top results:
 
 ![image](https://github.com/user-attachments/assets/4695bdd9-b198-4b1b-9fed-630999a1dae3)
 
