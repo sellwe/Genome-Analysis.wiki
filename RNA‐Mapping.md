@@ -1,3 +1,31 @@
 I ran BWA on the raw "pre-trimmed" RNA data and my Canu assembly. 
 
 It will map the forward and reverse reads for each sample to the assembly and produce .bam and .bam.bai files. The .bam files will together with the .gff file from Prokka be used for read counts in the next step. 
+
+I ran samtools stats and samtools coverage on the bam files to look at the quality: 
+
+BH 72:
+
+![image](https://github.com/user-attachments/assets/41882ade-9b12-49fa-8f7a-e6da898c1adf)
+![image](https://github.com/user-attachments/assets/fbaf5b45-d1e9-4ec0-a82c-8799b2e9071e)
+
+
+BH 73:
+
+![image](https://github.com/user-attachments/assets/3d9a6b6e-448e-40dd-871b-8da07550b0fb)
+![image](https://github.com/user-attachments/assets/24bb2b66-602f-468c-a008-80f1af2aad19)
+
+
+BH 74:
+ 
+![image](https://github.com/user-attachments/assets/f76a2197-d2f5-497b-bb42-9b07e07d1478)
+![image](https://github.com/user-attachments/assets/36f2057c-a21d-4143-9304-35f2a19444b4)
+
+
+Serum 69: 
+
+![image](https://github.com/user-attachments/assets/a2da436f-236c-46b4-ab1b-1dc0a8cc9b31)
+![image](https://github.com/user-attachments/assets/64537c36-c5c3-482e-ab75-ec4881e159f2)
+
+
+
