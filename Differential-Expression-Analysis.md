@@ -15,7 +15,7 @@ Which is in accordance with the paper, which found that genes involved in purine
 | Upregulated genes in Serum     | 616       |
 | Downregulated genes in Serum   | 594       |
 
-The paper found that 27.8% of genes were differentially expressed. I got a higher fraction (44.27%) based on adjusted p-value < 0.001 and the|log2FoldChange| > 1.
+The paper found that 27.8% of genes were differentially expressed. I got a higher fraction (44.27%) based on adjusted p-value < 0.001 and the|log2FoldChange| > 1. Perhaps they used stricter threshold values than i did, or processed the data in another different way. 
 
 ## Plots
 
