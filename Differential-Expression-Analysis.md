@@ -13,5 +13,6 @@ Which is in accordance with the paper, which found that genes involved in purine
 
 A similar observation can be made from this Volcano plot:
 
-![image](https://github.com/user-attachments/assets/a1826821-23bf-403a-993c-5742d2191b78)
+![image](https://github.com/user-attachments/assets/cae5bc46-f313-43a8-84d1-8290cfb39c63)
 
+add the amount of significant 
