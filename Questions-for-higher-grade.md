@@ -11,9 +11,13 @@ evaluation” and “Phylogenetic placement”. (removed)
 FASTQC files consists of 4 lines. For example: 
 
 [sebase@rackham1 illumina]$ zcat E745-1_1.fq.gz | head
+
 @FCC171FACXX:2:1101:2120:2201#CTTCCTCC/1
+
 TCCCATCTGTTTCTATTATACATAATCAACTTTTAAATAGCTACCTTTTTTTCATAATTTTTTTAAAAAAATGAAAGTTATCTAAGGTTA
-+
+
++ (plus sign)
+
 bbbeeeeegggggiiiiiiiiiihiihihiiiiihiiighiiiiiiiiiiihihihiiiiiiiggggdeccccccbcccddccecccccc
 
 "@FCC171FACXX:2:1101:2120:2201#CTTCCTCC/1" is the read identifier consisting of the header, the flowcell ID, information about the instrument and the barcode. The /1 signifies that it is the forward read of the paired ends. The other file consists of the reverse reads of the same paired read.  
@@ -52,7 +56,7 @@ Adapter Content: Looks at the percentage of reads that contains adapter content.
 
 **4. What does it mean to assemble genomic reads and what should the output be?**
 
-We are putting together the short reads into a full genome (ideally), like putting together a puzzle. We are doing this using an assembler (I used Canu and Spades), which will find overlapping sequences in the reads and mere these into longer continous sequences (contigs). The output will be a fasta file of the contigs and/or scaffolds, and key metrics such as: 
+We are putting together the reads into a full genome (ideally), like putting together a puzzle. We are doing this using an assembler (I used Canu and Spades), which will find overlapping sequences in the reads and mere these into longer continous sequences (contigs). The output will be a fasta file of the contigs and/or scaffolds, and we get key metrics such as: 
 
 N50 = the length of the shortest contig (sorted longest to shortest) such that the sum covers 50% of the bases when adding the longest, 2nd longest etc., and 
 
@@ -62,31 +66,67 @@ Ideally the longest contig should be similar to the total genome size, indicatin
 
 But if we are expecting plasmids, we would have more than 1 contig. In this case we would ideally have the same number of contigs as the main genome + nr of plasmids. 
 
-5. What information can you get from the plots and reports given by the assembler (if you get any)?
+**5. What information can you get from the plots and reports given by the assembler (if you get any)?**
 
-6. What intermediate steps generate informative output about the assembly?
+From the canu report (E745_pacbio.report) we get information about correction, trimming and unitigging. But we can also get information about the quality based on N50, contigs and coverage.  From the .tigInfo file we get information about the lengths and coverage of the contigs, and if they are circular or not.  
 
-7. How many contigs do you expect? How many do you obtain?
+**6. What intermediate steps generate informative output about the assembly?**
 
-8. What are “contigs”, “unitigs” and “scaffolds”?
+Intermediate steps includes correction, trimming and unitigging. All of these generates log files during the run:
 
-9. Do you expect the same result between different assemblers, for the same
-data?
+correction - shows how the reads are polished, the error rates and how many reads are kept. 
 
-10. What does it mean that coverage of a genome is 98% at depth of 40X?
+trimming - tracks the bases trimmed and the lenghts of the remaining reads. 
 
-11. Would you expect to see other letters than A, T, G, C in the DNA sequence of
-an assembly? If so, what would they mean?
+unitigging - shows how the overlapping reads are put together into contigs. Also creates graphs of the contigs.  
+
+**7. How many contigs do you expect? How many do you obtain?**
+
+I expected slightly more than the paper, which found 7 contigs (1 genome + 6 plasmids). I found 10 contigs in total. 1 covered the whole genome and 9 were expected to be plasmids. I ran these against blast and managed to identify all 6 plasmids from the study, with several of my extra contigs mapping to the same reference plasmid. 2 mapped to plasmid 1, 2 to plasmid 5 and 2 to plasmid 6. I didnt get 100% full coverage of all of the plasmids however, i think some of my reads were too fragmented to capture everything properly. 
+
+From my extra step using the Spades assembler on NanoPore and Illumina reads i got 83 contigs.
+
+**8. What are “contigs”, “unitigs” and “scaffolds”?**
+
+Contigs are continous DNA sequences assembled from overlapping shorter reads. 
+
+Unitigs are contigs that represent unique non-branching paths in the assembly graph. For example in a de Bruijn graph there are no competing choices in the branch. They can be seen as the simplest/most straight forward paths in the graph.
+
+Scaffolds are used to connect and order the contigs. It will place gaps between the contigs that are predicted to be next to each other based on the paired end reads. It sort of provides a bridge for the reads which decreases fragmentation and leads to larger contigs.   
+
+**9. Do you expect the same result between different assemblers, for the same data?**
+
+No. But it would be nice. Different algorithms will result in different answers. Especially if the genome we are trying to assemble is very complex with a lot of repeats and we have low coverage. Some assemblers are better at short/long read data, some (like Canu) are better at handling long read data but struggles with large amounts of repeats. So its a balance, and the assembler should be chosen based on the question at hand. You can also compare several assemblers and do a quality check on them, for exampel in my project the Quast quality of Canu and Spades was very different. On my data, Canu outperformed Spades alot. Spades is better at short read data and handles repeats better, but on the Nanopore+Illumina reads it underperformed. 
+
+**10. What does it mean that coverage of a genome is 98% at depth of 40X?**
+
+Converage = 98% means that 98% of the bases in the genome was assembled. 40x depth means that each base was on average sequenced 40 times. This is a good assembly where almost the entire genome was sequences and we can have high confidence in the base calls. However, we might want to get the remaining 2% with special targeted sequencing.
+
+**11. Would you expect to see other letters than A, T, G, C in the DNA sequence of an assembly? If so, what would they mean?**
+
+We would most likely see "N" for unknown bases or gaps. There are also other letters indicating SNPs in diploid heterozygous genomes, or for ambigous bases or damaged DNA.  
 
 ### - **Assembly evaluation**
 
-12. What are the measures that we can use to summarize the quality of an
-assembly? Name and explain at least three.
+**12. What are the measures that we can use to summarize the quality of an assembly? Name and explain at least three.**
 
-13. How does your assembly compare with the reference assembly? What could
-have caused the differences?
+N50 = the length of the shortest contig (sorted longest to shortest) such that the sum covers 50% of the bases when adding the longest, 2nd longest etc., and 
 
-14. Do you think your assembly is better/worse than the public one?
+L50 = the nr of contigs needed to cover 50% of the genome. 
+
+Completeness - how many of the known genes were found in the assembly. 
+
+GC-content - If it deviates from the expected amount we might ahve contaminations 
+
+**13. How does your assembly compare with the reference assembly? What could have caused the differences?**
+
+From the Mummerplot it looks a bit fragmented. This is due to the longest contig not being circular, meaning that it does not necessarily start with the first gene (dnaA), but all of the genes are still present. Apart from this i also see some inversions. Some differences are expected when comparing to a reference genome, not all genes in the pangenome are present in all individuals. And with time mutation occur, such as inversions. 
+
+**14. Do you think your assembly is better/worse than the public one?**
+
+Hard to say but i suspect it is worse. I ran a fairly quick assembly using only Canu on PacBio reads, whereas the study for example combined several assemblers, sequence tools and software to complete the assembly (PacBio, NanoPore, Illumina, additional PCR for gaps, and merged Spades and Celera assemblies), and they probably used several different parameters than me. They also used Illumina reads to correct their assembled PacBio assembly. 
+
+I suspect i could perhaps also have used my Spades assembly to help out the Canu assembler with gaps and fragmentations, and used the Illumina reads to correct it, but that was outside the scope of the project. 
 
 ### - **Annotation**
 
@@ -94,6 +134,8 @@ have caused the differences?
 
 19. What types of features are detected by the software? Would you trust the
 prediction of some features over others and why?
+
+lecture. Older annotations might have been wrong. 
 
 20. Why is it more difficult to do the functional annotation in eukaryotic genomes?
 
