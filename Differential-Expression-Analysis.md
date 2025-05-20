@@ -1,8 +1,3 @@
-Simple MAplot: 
-
-![image](https://github.com/user-attachments/assets/0f3209e0-dfe0-42cf-a672-c8b54899a8d7)
-
-
 In the R dataframe, sorting by top log2foldchange I got these top results:
 
 ![image](https://github.com/user-attachments/assets/4695bdd9-b198-4b1b-9fed-630999a1dae3)
@@ -11,19 +6,27 @@ Upregulated genes in this context (positive log2foldchange) means upregulated ge
 
 Which is in accordance with the paper, which found that genes involved in purine synthesis and especially purD, purH, purL were upregulated in Serum than in the nutrient rich BH medium. 
 
-A similar observation can be made from this Volcano plot:
-
-![image](https://github.com/user-attachments/assets/cae5bc46-f313-43a8-84d1-8290cfb39c63)
-
 | Metric                          | Value     |
 |--------------------------------|-----------|
 | Total genes                    | 2733      |
-| Significant genes (padj < 0.001 and | 1210      |
-| log2FoldChange > 1 or < -1)     |           |
+| Significant genes              | 1210      |
 | Fraction of significant genes  | 0.4427    |
 | Percentage of significant genes| 44.27 %   |
 | Upregulated genes in Serum     | 616       |
 | Downregulated genes in Serum   | 594       |
+
+The paper found that 27.8% of genes were differentially expressed. I got a higher fraction (44.27%) based on adjusted p-value < 0.001 and the|log2FoldChange| > 1.
+
+## Plots
+
+Simple MAplot: 
+
+![image](https://github.com/user-attachments/assets/0f3209e0-dfe0-42cf-a672-c8b54899a8d7)
+
+A similar observation can be made from this Volcano plot:
+
+![image](https://github.com/user-attachments/assets/cae5bc46-f313-43a8-84d1-8290cfb39c63)
+
 
 PC-analysis: 
 
