@@ -130,38 +130,59 @@ I suspect i could perhaps also have used my Spades assembly to help out the Canu
 
 ### - **Annotation**
 
-18. What is the difference between structural and functional annotation?
+**18. What is the difference between structural and functional annotation?**
 
-19. What types of features are detected by the software? Would you trust the
-prediction of some features over others and why?
+Simply put, structural annotation is about the where, and functional annotation is about the what. Structural annotation refers to the location of genes or non-coding regions in the genome, whereas functional annotation is about what biological process the sequence contributes to. In some cases structure is linked to function, for example tRNAs. 
 
-lecture. Older annotations might have been wrong. 
+**19. What types of features are detected by the software? Would you trust the prediction of some features over others and why?**
 
-20. Why is it more difficult to do the functional annotation in eukaryotic genomes?
+Prokka identifies finds CDS, rRNA genes and tRNA genes. rRNA and tRNA genes are heavily conserved and easy to find, so i would say they are the most trustworthy. CDSTo assign function to CDS, it uses BLAST+ on various existing databases such as ISfinder (for transposons), NCBI and UniProtKB (SwissProt), followed by HMM database searach using HAMMER3. However, CDS are more complex and harder to correctly annotate. The databases themselves might also be outdated, or scientists in the past over-infered functions because they are afraid of "hypothetical proteins". Novel genes will also be harder to annotate.
 
-21. How can you evaluate the quality of the obtained functional annotation?
-Homology search
+**20. Why is it more difficult to do the functional annotation in eukaryotic genomes?**
 
-22. What available variants of Blast+ are out there and what type of
-query/database do they use?
+Eukaryotes have a lot more non-coding regions and regulatory pathways. The intron/exon structure of the eukaryotic genes also allow for alternative splicing. The splice sites are hard to predict and the middle exons dont have start codons. So ab inito is very hard in eukaryotes and transcriptomic data is usually needed to verify.  Homology searches is also more difficult in eukaryotes as members of the same gene families have slightly different functions. 
 
-23. How relevant is the output format that you choose?
-Phylogenetic placement
+**21. How can you evaluate the quality of the obtained functional annotation?**
+
+### - **Homology search**
+
+We can use BUSCO to see if our genome has the expected genes (completeness), we can look at the amount of hypothetical proteins we get in relation to annotated genes, we can do homology search to try to find orthologues, and we can look at KEGG to see if the metabolic pathways are all covered. 
+
+**22. What available variants of Blast+ are out there and what type of query/database do they use?**
+
+For nucleotide (query) vs nucleotide (database) there is blastn and megablast
+
+For protein vs protein there is blastp and psiblast 
+
+For Nucleotide vs protein there is blastx 
+
+For protein vs nuclotide there is tblastn 
+
+For protein vs Conserved Domains there is rpsblast
+
+For nucleotide vs Conserved Domains there is rpsblastn 
+
+**23. How relevant is the output format that you choose?**
+
+Its relevant. The output we choose depends on what we want to do. Do we want more downstream analyses or pipelines? Go with outfmt 6 which produces small files that are machine readable, and easy to script with. Do we want something quick and human readable? Go with outfmt 0. Other output formats are compatible with certain softwares, and others are better for making presentable reports. 
 
 ### - **Mapping**
 
-25. What are SAM files and what information can we find in them? How are BAM
-files different from SAM files and why do we always want to have BAM
-instead of SAM files?
+**25. What are SAM files and what information can we find in them? How are BAM files different from SAM files and why do we always want to have BAM instead of SAM files?**
 
-26. What percentage of your reads map back to your contigs? Why do you think
-that is?
+SAM (sequence alignment map)-files are human readable text files that contains information about the alignments. 
 
-27. What do you interpret from your read coverage differences across the
-genome?
+BAM (binary alignment map)-files are compressed SAM-files that are in a binary, machine readable format. 
+
+BAM-files are way smaller which frees up a lot of storage space and makes pipelines faster. They are also indexable to .bam.bai format. 
+
+**26. What percentage of your reads map back to your contigs? Why do you think that is?**
+
+**27. What do you interpret from your read coverage differences across the genome?**
 
 28. Do you see big differences between replicates?
-Read counting
+
+### - **Read counting**
 
 29. In the metagenomics project, the data doesn’t offer enough statistical power
 for a differential expression analysis. Why not? What can you still tell from the
