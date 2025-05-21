@@ -2,7 +2,7 @@
 
 # Analyses
 
-- [Pre-processing](https://github.com/sellwe/Genome-Analysis/wiki/Preprocessing)
+- [Pre-processing (Extra step)](https://github.com/sellwe/Genome-Analysis/wiki/Preprocessing)
 
 - [Genome Assembly (+Extra step)](https://github.com/sellwe/Genome-Analysis/wiki/Genome-Assembly)
 
