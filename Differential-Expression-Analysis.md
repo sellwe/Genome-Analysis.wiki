@@ -15,7 +15,8 @@ Which is in accordance with the paper, which found that genes involved in purine
 | Upregulated genes in Serum     | 616       |
 | Downregulated genes in Serum   | 594       |
 
-The paper found that 27.8% of genes were differentially expressed. I got a higher fraction (44.27%) based on adjusted p-value < 0.001 and the|log2FoldChange| > 1. Perhaps they used stricter threshold values than i did, or processed the data in another different way. 
+The paper found that 27.8% of genes were differentially expressed. I got a higher fraction (44.27%) based on adjusted p-value < 0.001 and the|log2FoldChange| > 1 (the study used fold change <0.5 or >2 which is the same thing).
+The paper used different methods than i did. Since i only used Canu on Pacbio reads for my assembly i might have more fregmented reads, whereas the study used PacBio reads, Illumina reads for polishing and MinION 2D reads with Spades for gap closure. If their assembly was more complete than mine that would impact the other downstream analyses. My fragmented genes might have inflated the DE expression analysis with false positves. 
 
 ## Plots
 
@@ -32,9 +33,11 @@ PC-analysis:
 
 ![image](https://github.com/user-attachments/assets/53595195-18f4-4f60-b01f-f9895e1c1973)
 
-Maybe not that informative here, it just shows that 100% of the variance is explained by one factor. 
+Maybe not that informative here, it just shows that 100% of the variance is explained by one factor. We at least clearly see that the samples from the same conditions cluster together. 
 
 Heatmap based on significant padj:
 
 ![image](https://github.com/user-attachments/assets/11c2f009-1878-4c99-bdc0-e723fbe633de)
+
+Same thing here, clear division between the two conditions. 
 
