@@ -216,11 +216,13 @@ I did a PCA plot which shows that the two conditions cluster together (Serum vs 
 
 I merged the replicates within the same classes together. 
 
-I either sorted the DE on statistical significance (padj), or log2FoldChange, or both. All give slightly different results. Sorting on log2FoldChange mirrored the studies results the best, showing all the pur genes at the top. Its also the most biologically relevant as its strictly just the difference in expression between the two groups. 
+I either sorted the DE on statistical significance (padj), or log2FoldChange, or both. All give slightly different results. 
+
+Sorting on log2FoldChange mirrored the studies results the best, showing all the pur genes at the top. Its also the most biologically relevant as its strictly just the difference in expression between the two groups. 
 
 Sorting only on padj gave the cleanest heatmap, and will give the least false positives. It might be less biologically relevant though.
 
-When i did my calculations on significantlly differentially expressed genes i used both. And the volcano plot also uses both which provides the strongest evidence. However, sorting on both doesnt give the pur genes at the top of the dataframe anymore, and i dont really understand why. In the volcano plot they are still clearly clustered together in higher expression though. 
+When i did my calculations on significantlly differentially expressed genes i used both. And the volcano plot also uses both which provides the strongest evidence. However, sorting on both doesnt give the pur genes at the top of the dataframe anymore, and i dont really understand why. I suppose the pur genes are very differentially expressed, but doesnt have the highest statistical significance. In the volcano plot they are still clearly clustered together in higher expression though. 
 
 **34. Do you need a normalization step? What would you normalize against? Does DESeq do it?**
 
@@ -232,46 +234,158 @@ Yes, DESeq does the normalization for us. It uses size factor normalization whic
 
 **1. How is the quality of your data?**
 
-**2. How important is read preprocessing for downstream analyses and why?****
+The quality of the Illumina reads for the extra step was very good, and after trimming they were even better. They all have high Phred scores and there is 0 adapter content in either, no overrepresented sequence in either. The second file dips slightly into the yellow for per base sequence quality, but both fulfill the Q20 standard.
+
+The RNA had more problems. The reads were already pre-trimmed. I ran trimmomatic on them anyway, but that had minimal impact on the quality. The Phred scores are still good, but there was several warnings. 
+
+All of these reports look similar. The graph looks good but there are some problems.
+
+The per tile sequence quality is not great for some, but should be due to the sequencing process in the flowcells.
+
+Per base sequence content can be bad due to some adapter contaminations or a remnant from the primers. 
+
+Sequence length distribution being bad is likely due to the prior trimming process.
+
+Sequence duplication levels being bad is common for RNA data as some transcripts are more expressed than others.
+
+Overrepresented sequences could also be due to difference in expression, but could also be adapters remaining.
+
+**2. How important is read preprocessing for downstream analyses and why?**
+
+Its very important. If our raw files are of bad quality, and preprocessing would make it better, not doing it would be a bad idea. Adapters remaining can result in strange alignments or bias, and trimming low quality reads will improve the accuracy of the mapping. 
 
 **3. What can generate the “fails” in FastQC that you observe in your data? Can these cause any problems during subsequent analyses?**
+
+The per tile sequence quality: Should be due to the sequencing process in the flowcells. These shouldnt impact downstream analyses that much. 
+
+Per base sequence content: Can be due to adapter contaminations or a remnant from the primers. These could cause misalignments later and should be removed if possible. 
+
+Sequence length distribution: Usually due to trimming process. But if we had an error pre-trimming it would indicate something wrong in the sequencing process, as all reads should be of similar size. If its really bad I would maybe redo the sequencing, i guess they would still map properly but i wouldnt trust that the sequencing was done properly. 
+
+Sequence duplication levels: For RNA its no worries, as some transcripts are more expressed than others.
+
+Overrepresented sequences: Could also be due to difference in expression, but could also be adapters remaining. If we have too many adapters these could impact the alignment
 
 ### - **Reads preprocessing**
 
 **4. How many reads have been discarded after trimming?**
+ 
+DNA: 
+
+Total reads pre trimming: 1666667 * 2 (forward and reverse) = 3333334 
+
+Surviving pairs post trimming: 1466331 
+Forward unpaired post trimming (R1): 181610
+Reverse unpaired post trimming(R2): 5896
+
+Total reads after trimming: 1466331 + 1466331 + 181610 + 5896 = 3120168
+
+Discarded reads: 3333334 - 3120168 = 213166 reads, which is 6.4%. Some of these are totally discarded, and others are when just one mate of the pair was
+
+RNA (im only doing bh sample 72 here): 
+
+Total reads pre trimming: 13756876 * 2 = 27513752
+
+Surviving pairs post trimming: 13294279 * 2 = 26588558
+Forward unpaired post trimming (R1): 282319
+Reverse unpaired post trimming(R2): 132454
+
+Total reads after trimming: 26588558 + 282319 + 132454 = 27003331
+
+Discarded reads: 27513752 - 27003331 = 510421 which is 1.8%. Likely not that many since the reads were already pre-trimmed. 
 
 **5. How can this affect your future analyses and results?**
 
+Having fewer reads to work with will lead to less alignments being mapped to the genome and we will get less coverage.
+
+But having higher quality reads will be better and have higher variant calling accuracy, and we get rid of adapter contamination, reducing unwanted alignments. 
+
+Its always a trade off between quality and quantity. How much quantity are we willing to loose to improve our quality? If the trimming does not impact the quality in any way, we should keep the data to improve downstream analysis. But if quality is vastly improved we should not use the pre-trimmed data.
+
+In my case, 6.8% loss was worth it to gain higher quality for the DNA reads. For the RNA i could have gone either way. It was a very small loss of data with no impact on quality, but i decided to go for quantity.  
+
 **6. How is the quality of your data after trimming?**
 
+For the DNA, the quality went up, especially for the reverse reads for which the Phred scores previousl dipped down to a Phred score of 26. After trimming the scores were never below 30. 
+
+For the RNA the quality remained the same as before the trimming. The Phred scores were still consistently good (>30) but the other warnings remained as well. 
+
 **7. What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why?**
+
+I used SLIDINGWINDOW:4:20 MINLEN:50 for DNA, and ILLUMINACLIP:${ADAPTERS}:2:30:10 SLIDINGWINDOW:4:20 MINLEN:50 for RNA
+
+I wanted to be a bit more stringent than the default settings, removing bases if it falls below a 20 Phred score in the 4 base window, instead of 15. And removing reads shorter than 50 instead of 36. I wanted a bit higher precision, and i figured we were working with rather high quality datasets. In a real world scenario with no preprocessing done to the datasets, these settings might have to be a bit more relaxed if they would resulted in too much data loss. 
 
 ### - **Genome and Metagenome Assembly**
 
 **8. What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer?**
 
+k-mers are the possible substrings of length k that the reads can be divided into. These k-mers are used by assemblers to detect overlaps between the reads. Overlapping k-mers will result in edges in the de Bruijn graph, and unique k-mers will be nodes. 
+
+Smaller k-mers are more sensitive and capture more overlaps, but they require more computation time and storage, and might find false overlaps as the shorter they are, the more they will align.
+
+Larger k-mers lead to less complex de Bruijn graphs. But they are less sensitive so they might miss overlaps in low quality areas. They are better at capturing regions with a lot of repeats however. 
+
 **9. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?**
+
+Read-correction reduces the error rates of the reads. Canu uses OLC (Overlap, Layout, Consensus) for read correction. It does this by overlapping all reads and in these overlapping regions it identifies errors/mismatches. The errors and outliers are replaced by consensus bases, forming a consensus sequence from the MSA.   
 
 ### - **Annotation**
 
 **10. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?**
 
+Contigs: 10 
+
+CDS: 3093
+
+rRNA: 18
+
+tRNA: 70
+
+tmRNA: 1
+
+the authors had 3095 CDS, i couldnt find anything about the RNAs. But focus here is on the coding regions so i think thats ok. The two "missing" cds could either be due to the assembly of the chromosome as i didnt use Illumina reads to polish + Spades to fill in gaps, or more likely, they are located on the plasmids. In my plasmid identification i found that some of my contigs that mapped to the plasmids from the study had more or less CDS than the plasmids themselves. For plasmid 6 i only found 50% of the CDS, but on plamid 2 i identified 119.5% of CDS, an overidentification. I think some of my contigs were too fragmented and not linked together properly in the assembly. 
+
 **11. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?**
+
+I had 1361 hypothetical proteins out of 3093 total CDS. This is fairly large fraction (44%). Prokka will declare a CDS as hypothetical if there is no good BLAST hits in its databases (UniProtKB and SwissProt). These are good curated databases, but they are fairly small. E.faecium is not as studied as for example E.coli so it might not be fully annotated in these databases, and there might be some rare strain specific genes. To find more about the hypotheticals we could do manual curation, BLAST them against larger databases or try to identify functional domains.  
 
 ### - **Homology search**
 
 **14. What is the e-value and the bitscore? How do they relate to your database’s size? Do we expect low or high values of e-values and bitscores for the best blast matches?**
 
+When running blast the E-value is the expected chance of random hits with the same score in the database, so we want it small. The larger the database is the larger the E-value can potentially be. 
+
+The bit score is a log2 scaled and normalized value of the raw scores from the alignments. Bit-scores doesnt depend on the database size, they are log2 scaled and normalized so that the score will be the same as the database grows. 
+
+For the best blast matches we expect lower e-values and high bit-scores. 
+
 ### - **Mapping**
 
 **15. What can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**
 
+Yes, this should be more problematic in eukaryotes as they have more complex genomes with alternative splicing, a lot of repeats and are often diploid or polyploid. Reads might not map properly to different splice variants or to the correct paralog if the genome has many duplications. 
+
+Prokaryotes on the other hand lack introns and have compact genomes, but they also have horizontal gene transfer and their genes are usually coexpressed through operons. 
+
+We could also just have strange, fragmented assemblies, or non-annotated genes which can make the mapping difficult. 
+
 **16. Why can there be reads that don’t align to genes? How does that relate to the type of sequencing data you are mapping?**
+
+I had a few missing genes in my assembly, and a large portion of hypothetical proteins. The RNA might try to align to fragmented or missing areas. The RNA reads could also be noise, adapters or other types of RNA such as ncRNA or small RNAs that have other functions in the cells. I guess i also have reads from 6 different samples that are mapped to the same assembled reference genome and there might be some individual differences in expression, or even gene content. The genes located on the plasmids are not perfectly assembled and annotated, so these might also be culprits. 
 
 ### - **Expression analyses**
 
 **17. What effect and implications does the p-value selection have on the expression results?**
 
+p-values are the probability of seeing the observed difference in expression due to random chance, given the null hypothesis (no difference in expression). We can set a threshold of how many false positives we accept (normally 0.01 or 0.05). This might lead us to find false negatives. If we increase the threshold we might find more significant genes, but we would risk more false positives. So its a balance of sensivity and specificity. 
+
 **18. What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?**
 
+the q-value is the same as padj, it is the corrected p-values for multiple testing methods such as FDR correction with Benjamin-Hochberg, or even Bonferroni correction. With FDR-correction the q-value is calcuated by ranking the genes based on their simple p-values from smaller to larger, and take this rank into consideration.
+
+We should always use the q-value in these kinds of analyses. If we use the normal p-value threshold of 0.05 we accept 5% false positives, and for this magnitude of analysis with thousands of genes we will get a lot of false positives. 
+
 **19. What would you do to increase the statistical power of your expression analysis?**
+
+The standard thing to do is to include more replicates. Maybe we could double the samples in each category. 
