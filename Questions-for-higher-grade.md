@@ -178,6 +178,8 @@ BAM-files are way smaller which frees up a lot of storage space and makes pipeli
 
 **26. What percentage of your reads map back to your contigs? Why do you think that is?**
 
+
+
 **27. What do you interpret from your read coverage differences across the genome?**
 
 **28. Do you see big differences between replicates?**
