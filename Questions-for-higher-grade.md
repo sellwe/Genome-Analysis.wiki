@@ -192,19 +192,39 @@ No, none of them stand out particularly. But some individual differences are to 
 
 ### - **Read counting**
 
-**29. In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?**
-
 **30. What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed?**
+
+![image](https://github.com/user-attachments/assets/e4ba96bd-5e1d-452b-b63d-9ce33bed2448)
+
+![image](https://github.com/user-attachments/assets/e69473a8-f229-4983-a5c5-e479c48e9252)
+
+If a gene is expressed or not is often a matter of definition. In one sense a gene is expressed if it has 1 read, but often people set thresholds such as minimum # of reads in several replicates to reduce noise and increase statistical power, as many genes will only have 0-10 counts. 
+
+As seen in my histograms, i did not use any threshold. And as you can see, many genes are in the 0 counts bin. Per sample around 5-6% of genes have 0 counts, and around 14-15% have below 10 counts. But other than that the log10 transformation looks fairly normally distributed. Most genes have around 1.000-10.000 counts, and a few are heavily expressed at > million counts. 
 
 ### - **Expression analyses**
 
 **31. If your expression results differ from those in the published article, why could it be?**
 
+Yes a bit. The paper found that 27.8% of genes were differentially expressed. I got a higher fraction (44.27%) when i used the same thresholds: adjusted p-value < 0.001 and the|log2FoldChange| > 2. (the study used fold change <0.5 or >2 which is the same thing). The paper used different methods than i did. Since i only used Canu on Pacbio reads for my assembly i might have more fregmented reads, whereas the study used PacBio reads, Illumina reads for polishing and MinION 2D reads with Spades for gap closure. If their assembly was more complete than mine that would impact the other downstream analyses. My fragmented genes might have inflated the DE expression analysis with false positves. 
+
 **32. How do the different samples and replicates cluster together?**
+
+I did a PCA plot which shows that the two conditions cluster together (Serum vs BH) and that PC1 explain 100% of variance. I also did a heatmap for the top30 genes which also show clear condition clustering. 
 
 **33. How did you sort your differential expression results? Why?**
 
+I merged the replicates within the same classes together. 
+
+I either sorted the DE on statistical significance (padj), or log2FoldChange, or both. All give slightly different results. Sorting on log2FoldChange mirrored the studies results the best, showing all the pur genes at the top. Its also the most biologically relevant as its strictly just the difference in expression between the two groups. 
+
+Sorting only on padj gave the cleanest heatmap, and will give the least false positives. It might be less biologically relevant though.
+
+When i did my calculations on significantlly differentially expressed genes i used both. And the volcano plot also uses both which provides the strongest evidence. However, sorting on both doesnt give the pur genes at the top of the dataframe anymore, and i dont really understand why. In the volcano plot they are still clearly clustered together in higher expression though. 
+
 **34. Do you need a normalization step? What would you normalize against? Does DESeq do it?**
+
+Yes, DESeq does the normalization for us. It uses size factor normalization which is based on the "geometric mean" of each gene. 
 
 ## To get a 5:
 
