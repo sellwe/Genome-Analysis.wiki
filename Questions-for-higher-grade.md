@@ -178,11 +178,17 @@ BAM-files are way smaller which frees up a lot of storage space and makes pipeli
 
 **26. What percentage of your reads map back to your contigs? Why do you think that is?**
 
-
+On average of all 6 samples, 98.65% of all RNA-reads were mapped to the contigs. I think this indicates high sequencing accuracy and high alignment quality.  
 
 **27. What do you interpret from your read coverage differences across the genome?**
 
+From samtools coverage we can see the different coverage over the different contigs. Looking at all samples they vary between 87-99% (most ~96%). Overall this is very high, trustworthy coverage. The lower coverage are found for the smaller contigs relating to the identified plasmids, some of which were not perfectly assembled.
+
+There might also be some individual differences in the genomes of the 6 samples, leading to varying rates of coverage. The final percent missing can be due to other errors in the assembly, such as gaps, repeats or fragmentation. 
+
 **28. Do you see big differences between replicates?**
+
+No, none of them stand out particularly. But some individual differences are to be expected. 
 
 ### - **Read counting**
 
