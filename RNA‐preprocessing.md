@@ -1,4 +1,4 @@
-I created soft links to the paired-end transcriptomic data from: /proj/uppmax2025-3-3/Genome_Analysis/1_Zhang_2017/transcriptomics_data. The data is divided based on the two growth conditions: BH (nutrient rich medium), and Serum (nutrient poor medium) and i will later compare the expression of the two. Each of the conditions include three replicates, with forward and reverse reads, resulting in 6+6 files. Given the names, it seems as if the reads have already been trimmed. First i will run a quality check on all. 
+The transcriptomic data is divided based on the two growth conditions: BH (nutrient rich medium), and Serum (nutrient poor medium) and i will later compare the expression of the two. Each of the conditions include three replicates, with forward and reverse reads, resulting in 6+6 files. Given the names, it seems as if the reads have already been trimmed. First i will run a quality check on all. 
 
 ## FastQC results
 
@@ -29,7 +29,7 @@ I created soft links to the paired-end transcriptomic data from: /proj/uppmax202
 
 ![image](https://github.com/user-attachments/assets/ddfb665b-a64d-4ef4-960b-3a207a38bca0)
 
-All of these reports look similar. The graph looks good but there are some problems. 
+All of these reports look similar. The graphs looks good with all Phred scores >30, but there are some other problems: 
 
 The per tile sequence quality is not great for some, but should be due to the sequencing process. 
 
@@ -41,9 +41,25 @@ Sequence duplication levels being bad is common for RNA data as some transcripts
 
 Overrepresented sequences could also be due to difference in expression, but could also be adapters remaining. 
 
-As trimming is part of our assignment i will run the reads in Trimmomatic. Hopefully it will make them slightly better, but re-trimming should keep most of the reads the same. I used fairly strict trimming settings "ILLUMINACLIP:${ADAPTERS}:2:30:10 SLIDINGWINDOW:4:20 MINLEN:50". The trimmed reads removed a fair bit, seen in the "unpaired" entries. 
+As trimming is part of our assignment i will run the reads in Trimmomatic. Hopefully it will make them slightly better, but re-trimming should keep most of the reads the same. I used fairly strict trimming settings "ILLUMINACLIP:${ADAPTERS}:2:30:10 SLIDINGWINDOW:4:20 MINLEN:50". 
 
-I wouldnt say that the trimming made a huge difference (all of them are below, but a lot of scrolling).  When looking at the same file before and after my trimming they still look very much the same, just with fewer sequences. So i think I will continue with the "raw" trimmed data before my re-trimming in order to keep as much information as possible for the mapping.
+I wouldnt say that the trimming made a huge difference (all of them are below, but a lot of scrolling).  When looking at the quality of the same sample before and after my trimming they still look very much the same. 
+
+## One example of the amount of discarded reads:
+
+BH sample 72 here:
+
+Total reads pre trimming: 13756876 * 2 = 27513752
+
+Surviving pairs post trimming: 13294279 * 2 = 26588558 Forward unpaired post trimming (R1): 282319 Reverse unpaired post trimming(R2): 132454
+
+Total reads after trimming: 26588558 + 282319 + 132454 = 27003331
+
+Discarded reads: 27513752 - 27003331 = 510421 which is 1.8%. 
+
+1.8% is very low and this further indicates that the trimming had a minimal impact, i suspect its due to the reads were already pre-trimmed. 
+
+So, the trimming doesnt increase the quality, and it didnt remove that many reads even with the relatively strict setting, so i could go either way, prioritizing either quality or quantity. I chose quantity here and continued with the pre-trimmed data for the RNA-mapping and differential expression analysis in order to keep as much information as possible and maximize the coverage depth. 
 
 ## FastQC results, after trimming
 
