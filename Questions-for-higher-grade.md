@@ -272,12 +272,14 @@ DNA:
 Total reads pre trimming: 1666667 * 2 (forward and reverse) = 3333334 
 
 Surviving pairs post trimming: 1466331 
+
 Forward unpaired post trimming (R1): 181610
+
 Reverse unpaired post trimming(R2): 5896
 
 Total reads after trimming: 1466331 + 1466331 + 181610 + 5896 = 3120168
 
-Discarded reads: 3333334 - 3120168 = 213166 reads, which is 6.4%. Some of these are totally discarded, and others are when just one mate of the pair was
+Discarded reads: 3333334 - 3120168 = 213166 reads, which is 6.4%. Some of these are totally discarded, and others are when just one mate of the pair was removed.
 
 RNA (im only doing bh sample 72 here): 
 
