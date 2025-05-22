@@ -1,6 +1,4 @@
-As I had so many issues with the Artemis program I will do a MUMmerplot for synteny comparison as well. 
-
-For the synteny comparison I am using another strain of E. faeium from the A-1 clade (E2369): https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000322385.1/ 
+For the synteny comparison I am comparing my Canu assembled genome of E.faecium E745 against another strain of E. faeium from the same A-1 clade (E2369): https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000322385.1/ 
 
 As both strain E745 and E2369 belong to the same clade they should have high synteny. 
 
