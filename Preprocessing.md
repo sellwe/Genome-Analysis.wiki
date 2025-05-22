@@ -1,6 +1,6 @@
-DNA-short reads (Illumina short reads for the Illumina/Nanopore extra step) 
+DNA-short reads (Illumina short reads for the Illumina/Nanopore extra step). First i ran fastQC on the raw paired end Illumina reads for a quality check (forward and reverse). 
 
-Output from the .html files: 
+Quality control Output from the .html files: 
 
 ![image](https://github.com/user-attachments/assets/45f60891-baba-4148-8f00-d92611f01c3d)
 
@@ -11,11 +11,11 @@ Output from the .html files:
 ![image](https://github.com/user-attachments/assets/a3f97aee-1c13-4c47-a4c4-515c2ccf5dbf)
 
 
-Both of these seem fine. There is 0 adapter content in either, no overrepresented sequence in either. The second file dips slightly into the yellow for per base sequence quality, but both fulfill the Q20 standard. 
+Both of these seem fine. The paired reads are 90 bp long. There is 0 adapter content in either, no overrepresented sequence in either. The second file dips slightly into the yellow for per base sequence quality, but both fulfill the Q20 standard. 
 
-Even if the FastQC-files looked good i decided to do light trimming on them anyways, as it seems to be a common practice, and i want to perform the test for the sake of experience. 
+Even if the FastQC-files looked good i decided to perform trimming using Trimmomatic on them anyways, as this is common practice, and i want to perform the test for the sake of experience. 
 
-I ran trimmomatic first, then i ran fastqc again. For trimming with Trimmomatic i used the setting: SLIDINGWINDOW:4:20 MINLEN:50. It will look in a "sliding window" of 4 bp and trim the rest of that read if the window has a lower Phred score < 20. If this remaining trimmed read is smaller than 50, it will remove that read. 
+I ran trimmomatic first, then i ran fastqc again to see if there is any change in quality. For trimming with Trimmomatic i used the setting: SLIDINGWINDOW:4:20 MINLEN:50. It will look in a "sliding window" of 4 bp and trim the rest of that read if the window has a Phred score < 20. If the read is trimmed and the remaining reads is < 50, it will remove that read. 
 
 Quality after trimming:
 
@@ -35,18 +35,29 @@ Quality after trimming:
 
 ![image](https://github.com/user-attachments/assets/07d51bfd-a29b-4afc-b976-78c01f1ded9b)
 
+How much trimming was done:
 
-Now they look even better. We get a warning for all of the trimmed files however: 
+Total reads pre trimming: 1666667 * 2 (forward and reverse) = 3333334
+
+Surviving pairs post trimming: 1466331 
+
+Forward unpaired post trimming (R1): 181610 Reverse unpaired post trimming(R2): 5896
+
+Total reads after trimming: 1466331 + 1466331 + 181610 + 5896 = 3120168
+
+Discarded reads: 3333334 - 3120168 = 213166 reads, which is 6.4%. Some of these are totally discarded, and some are just loss of paired mates. This is not alot, but to be expected since the quality was already good. 
+
+As expected, the quality is now even better, indicating successful trimming process. We get a warning for all of the trimmed files however: 
 
 ![image](https://github.com/user-attachments/assets/625f5a20-4aaf-4109-b483-fdb8329f8b92)
 
-But this is expected, as these are probably the trimmed fragments, leading to variable "Sequence Length Distribution" with a few fragments being 50-89 bp long instead of 90bp. This is due to the setting SLIDINGWINDOW:4:20 MINLEN:50. As the rest looked fine i will keep using these trimmed files going forward with the analysis. 
+But this also as expected, as these are probably the trimmed fragments, leading to variable "Sequence Length Distribution" with a few fragments being 50-89 bp long instead of 90bp. Most reads are still 90bp long, some are 89, and a few are between 50-89. The shortest being 50 due toMINLEN:50. As the rest looked fine i will keep using these trimmed files going forward with the analysis. 
 
-But for R2_unpaired i get an additional error: 
+But for R2_unpaired i get an additional warning: 
 
 ![image](https://github.com/user-attachments/assets/24be0c0e-bafd-4e1a-87c7-b5124b4a3244)
 
 It appears as if some tiles gave lower quality scores than the others, meaning that the imaging process on the flow cell tiles were inconsistent. But as the rest of the sequencing scores are overall of good quality, this shouldnt impact further analyses. 
 
-And R2_unpaired also have alot fewer sequences (5896) as compared to the others, so it will not impact the spades assembly quality. And since the more data Spades get the better it will perform the assembly, i will move forward with all paired and unpaired trimmed sequences. 
+R2_unpaired also doesnt contain that many sequences (5896) as compared to the others, so i doubt it will have a large negative impact on the assembly quality. And since the more data Spades get the better it will perform, i will move forward with all the remaining read data post trimming for the Spades assembly. 
 
