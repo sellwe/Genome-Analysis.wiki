@@ -12,5 +12,7 @@ From the .gff output file we can derive how many CDS are found on each of the co
 
 ![image](https://github.com/user-attachments/assets/c48c9908-711c-4e76-b680-9d75fa8e2493)
 
-Prokka did also annotate 1361 genes as "hypothetical proteins", which is 44% of the 3093 identified CDS. These found no good BLAST matches in the default databases (UniProtKB/Swiss-Prot) but it is also to be expected from prokaryotes, especially one like E.faecium which is not as well studied as say E.coli. If we wanted deeper understanding of the hypotheticals we could also Blast against larger non-curated databases or do manual curation. But for this experiment i will move forward with these 
+Most of the CDS are found on the largest contig (suspected chromosome)
+
+Prokka did also annotate 1361 genes as "hypothetical proteins", which is 44% of the 3093 identified CDS. These found no good BLAST matches in the default databases (UniProtKB/Swiss-Prot) but it is also to be expected from prokaryotes, especially one like E.faecium which is not as well studied as say E.coli. If we wanted deeper understanding of the hypotheticals we could also Blast against larger non-curated databases or do manual curation. But for the scope of this experiment I moved forward with this annotation for the downstream differential expression analysis.  
 
