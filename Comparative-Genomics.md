@@ -1,14 +1,20 @@
-Im using MUMmerplot to compare my Canu assembly to the reference genome: https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_900447735.1/
+In order to do comparative genomics i compared my Canu assembled genome to the following reference genome using MUMmerplot.  
+https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_900447735.1/
 
-I had to convert the .ps file and convert it to pdf using ps2pdf mummer_output.ps, adn downloading it to my local machine. The result from mummerplot: 
+MUMerplot:
 
 ![image](https://github.com/user-attachments/assets/79767ae3-2333-4a2c-9f58-e4ec487b9d43)
 
-The alignment looks good! There are several red diagonals indicating proper alignment with the reference, both to the chromosome and longer plasmids, and a couple blue inverse diagonals which indicate that there are inversions in the assembly vs the reference genome. The scattered dots could be repeats, small inversions or very small plasmids. 
+x-axis is the reference genome, y-axis is my assembly.
 
+The red diagonals indicate good, long alignments. The blue diagonals indicate inversions. Overall the alignment is very good, as we can follow a red long diagonal in the big part of the graph, which represent the chromosome (tig 1). We see a break in it where we likely have inversions in the chromosome, perhaps due to transposable elements. There are a few scattered dots which might indicate some fragmentation, mismatches or low quality alignments. The plot indicates that the assembly of the chromosome was successful as it aligns very well to the reference genome of the
 
-However, from the tigInfo file from the assembly:
+In the upper left part of the graph we see the alignments of the suspected plasmids (much shorter). Its hard to tell if these are just scattered dots or small proper diagonals, so i cant really tell from this how well the the small contigs aligned.   
+
+If we look back to the tigInfo file from the assembly:
 
 ![image](https://github.com/user-attachments/assets/199b3d3a-b530-4216-a3ba-8fb4191db40c)
 
-Indicates that none of my contigs are circular (except for one suspected plasmid). This might also explain why my MUMmerplot looks a bit fragmented, instead of one contact diagonal line. This was apparently due to Canu v2.2, which has trouble assembling circular contigs. Canu v2.0 is better at this. For my original project plan i tried to run circlator to make my assembled contigs circular, and i tried to rerun the assembly using Canu 2.0, none of which worked unfortunately. This will make it hard to visually inspect the alignments with Arc. But, since the alignment still looks good even if its linear, my downstream analyses will not be affected. Hence, i will continue working with this assembly.  
+It indicates that only contig 5, 7 and 8 are predicted as circular. Having non-circular might make the assembly have different starting points to the reference genome (not dnaA as the first gene). This might explain the second break in the long red diagonal (not the inversion). For my original project plan i wanted to use Artemis ACT to visualize the alignment and synteny, it would have been interesting to see the chromosomal inversion. I tried to use the circulator software to make my contigs circular for this analysis, but it did not work. I also tried to use Artemis anyway, but the software has issues with different Java versions. Canu 2.2 is known to struggle with predicting circular genomes. So as a last resort i tried to redo my assembly using Canu 2.0, but that did unfortunately not work either. So for both this comparison and the following synteny comparison with neighbouring strain i only used MUMmerplot. 
+
+But, since the alignment still looks very good even if it might have different starting points, and my downstream analyses will not be affected by it, i will continue working with this assembly. 
