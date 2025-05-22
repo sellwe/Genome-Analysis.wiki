@@ -1,4 +1,4 @@
-In order to do comparative genomics i compared my Canu assembled genome of E.faecium E745 against the following reference genome from E.faecium strain NCTC7171 using MUMmerplot.  
+In order to do comparative genomics i compared my Canu assembled genome of E.faecium strain E745 against the following reference genome from E.faecium strain NCTC7171 using MUMmerplot.  
 https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_900447735.1/
 
 MUMerplot:
@@ -7,7 +7,7 @@ MUMerplot:
 
 x-axis is the reference genome, y-axis is my assembly.
 
-The red diagonals indicate good, long alignments. The blue diagonals indicate inversions. Overall the alignment is very good, as we can follow a red long diagonal in the big part of the graph, which represent the chromosome (tig 1). We see a break in it where we likely have inversions in the chromosome, perhaps due to transposable elements. There are a few scattered dots which might indicate some fragmentation, mismatches or low quality alignments. The plot indicates that the assembly of the chromosome was successful as it aligns very well to the reference genome of the
+The red diagonals indicate good, long alignments. The blue diagonals indicate inversions. Im not sure how far removed strain E745 is to strain NCTC7171 , but overall the alignment is very good! We can follow a red long diagonal in the big part of the graph, which represent the chromosome (tig 1). We see a break in the diagonal where we likely have inversions in the chromosome, perhaps due to transposable elements. There are a few scattered dots which might indicate some fragmentation, mismatches or low quality alignments. The plot indicates that the assembly of the chromosome was successful as it aligns very well to the reference genome of the
 
 In the upper left part of the graph we see the alignments of the suspected plasmids (much shorter). Its hard to tell if these are just scattered dots or small proper diagonals, so i cant really tell from this how well the the small contigs aligned.   
 
