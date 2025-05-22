@@ -31,7 +31,7 @@ Heatmap:
 
 ![image](https://github.com/user-attachments/assets/11c2f009-1878-4c99-bdc0-e723fbe633de)
 
-The heatmap was based on the top30 genes sorted strictly on padj. Same thing is seen here, clear division between the two conditions.  
+The heatmap was based on the top30 genes sorted on padj. Same thing is seen here, clear division between the samples in BH and serum. 
 
 ## Plots
 
@@ -39,16 +39,16 @@ Simple MAplot:
 
 ![image](https://github.com/user-attachments/assets/0f3209e0-dfe0-42cf-a672-c8b54899a8d7)
 
-The MAplot indicates that many genes are expressed differently. 
+The MAplot (default settings) shows high differential expression 
 
 A similar observation can be made from this Volcano plot:
 
 ![image](https://github.com/user-attachments/assets/cae5bc46-f313-43a8-84d1-8290cfb39c63) 
 
-The volcano plot uses both padj and log2FC for significance. Here we see that many of the most upregulated genes in the serum condition (positive log2FC) belong to the pur gene family. This is in accordance with the paper, which found that the most differentially expressed genes when growing in human serum was genes involved in purine synthesis, and especially purD, purH, purL, which were upregulated in serum. 
+The volcano plot uses both padj and log2FC for significance. Here we see that many of the most upregulated genes in the serum condition (positive log2FC) belong to the pur gene family. This is in accordance with the paper, which found that the most differentially expressed genes when growing in human serum was genes involved in purine biosynthesis, and especially purD, purH, purL, which were upregulated in serum. 
 
 In the resulting R dataframe, if we only sorting by top log2foldchange (and not padj) I got these top results:
 
 ![image](https://github.com/user-attachments/assets/4695bdd9-b198-4b1b-9fed-630999a1dae3)
 
-Where we see the same thing. The most biologically relevant differentially expressed genes are in the pur gene family. This is in accordance with the broader literature, showing that purine synthesis is crucial for bacteria to grow in human serum. And in many cases, having the ability to synthesize nucleotides is linked to virulence.  
+Where we see the same thing. The most biologically relevant differentially expressed genes are in the pur gene family. This is in accordance with the broader literature, showing that purine synthesis is crucial for bacteria to grow in human serum. And in many cases, having the ability to synthesize nucleotides is linked to virulence. The authors propose that this pathway are among protentional  targets for development of new antibiotics as it is vital for growth in the human bloodstream. 
