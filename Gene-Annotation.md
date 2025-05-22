@@ -8,7 +8,7 @@ From the .txt output file:
 
 This is very close to the study, which identified 3095 CDS. This indicates that the Canu assembly have high gene coverage. 
 
-From the .gff output file we can see how many CDS are found on each of the contigs:
+From the .gff output file we can derive how many CDS are found on each of the contigs:
 
 ![image](https://github.com/user-attachments/assets/c48c9908-711c-4e76-b680-9d75fa8e2493)
 
