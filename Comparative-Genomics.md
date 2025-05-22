@@ -1,4 +1,4 @@
-In order to do comparative genomics i compared my Canu assembled genome to the following reference genome using MUMmerplot.  
+In order to do comparative genomics i compared my Canu assembled genome of E.faecium E745 against the following reference genome from E.faecium strain NCTC7171 using MUMmerplot.  
 https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_900447735.1/
 
 MUMerplot:
