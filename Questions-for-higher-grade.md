@@ -195,9 +195,9 @@ No, none of them stand out particularly. But some individual differences are to 
 
 ![image](https://github.com/user-attachments/assets/e69473a8-f229-4983-a5c5-e479c48e9252)
 
-If a gene is expressed or not is often a matter of definition. In one sense a gene is expressed if it has 1 read, but often people set thresholds such as minimum # of reads in several replicates to reduce noise and increase statistical power, as many genes will only have 0-10 counts. 
+If a gene is expressed or not is often a matter of definition. In one sense a gene is expressed if it has 1 read, but often people set thresholds such as minimum # of reads in several replicates to reduce noise and increase statistical power, as many genes will only have 0-10 counts. In my differential expression analysis i filtered out genes with less than 10 reads in at least 3 samples to reduce noise.
 
-As seen in my histograms, i did not use any threshold. And as you can see, many genes are in the 0 counts bin. Per sample around 5-6% of genes have 0 counts, and around 14-15% have below 10 counts. But other than that the log10 transformation looks fairly normally distributed. Most genes have around 1.000-10.000 counts, and a few are heavily expressed at > million counts. 
+As seen in my histograms, here i did not use any threshold. And as you can see, many genes are in the 0 counts bin. Per sample around 5-6% of genes have 0 counts, and around 14-15% have below 10 counts. But other than that the log10 transformation looks fairly normally distributed. Most genes have around 1.000-10.000 counts, and a few are heavily expressed at > million counts. 
 
 ### - **Expression analyses**
 
