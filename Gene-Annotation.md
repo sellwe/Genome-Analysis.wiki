@@ -1,13 +1,16 @@
-For gene annotation i used Prokka on the assembled PacBio reads 
+For gene annotation i used Prokka v.1.45-5b58020 on the Canu assembled PacBio contigs. Prokka will identify coding regions (CDS), which usually indicate protein coding genes, and if possible annotate their function. But it will also find rRNA, tRNA and tcRNA. My hope is that it will identify genes that are relevant for the difference between cells grown in human serum and BH in downstream transcriptomic analyses. 
 
 ### Prokka results
 
-From the .txt file: 
+From the .txt output file: 
 
 ![image](https://github.com/user-attachments/assets/4c2a0933-e10e-4abb-a28f-aa992650724a)
 
-This compares to the study, where E-faecium has 3095 CDS. In the "plasmid identification" analysis i will try to find on which contig each CDS is located  
+This is very close to the study, which identified 3095 CDS. This indicates that the Canu assembly have high gene coverage. 
 
-However, I still get alot of hypothetical proteins:
+From the .gff output file we can see how many CDS are found on each of the contigs:
 
-![image](https://github.com/user-attachments/assets/c1fdc362-a324-435a-8503-3ddeb7e8dd5a)
+![image](https://github.com/user-attachments/assets/c48c9908-711c-4e76-b680-9d75fa8e2493)
+
+Prokka did also annotate 1361 genes as "hypothetical proteins", which is 44% of the 3093 identified CDS. These found no good BLAST matches in the default databases (UniProtKB/Swiss-Prot) but it is also to be expected from prokaryotes, especially one like E.faecium which is not as well studied as say E.coli. If we wanted deeper understanding of the hypotheticals we could also Blast against larger non-curated databases or do manual curation. But for this experiment i will move forward with these 
+
