@@ -49,8 +49,42 @@ The volcano plot uses both padj and log2FC for significance. Here we see that ma
 
 In the resulting R dataframe, if we only sorting by top log2foldchange (and not padj) I got these top results:
 
-![image](https://github.com/user-attachments/assets/4695bdd9-b198-4b1b-9fed-630999a1dae3)
+| gene_id          | gene_name | log2fc   | padj         | functional_annotation                                      |
+|------------------|-----------|----------|--------------|-----------------------------------------------------------|
+| EJCDLKNP_00593   | purS      | 9.389864 | 6.056846e-295| Phosphoribosylformylglycinamidine synthase subunit PurS    |
+| EJCDLKNP_00592   | purQ      | 9.136631 | 7.688300e-74 | Phosphoribosylformylglycinamidine synthase subunit PurQ    |
+| EJCDLKNP_00594   | purC      | 9.007313 | 1.698686e-118| Phosphoribosylaminoimidazole-succinocarboxamide synthase   |
+| EJCDLKNP_00591   | purL      | 8.909482 | 3.349962e-90 | Phosphoribosylformylglycinamidine synthase subunit PurL    |
+| EJCDLKNP_00590   | purF      | 8.773152 | 3.291780e-156| Amidophosphoribosyltransferase                            |
+| EJCDLKNP_00589   | purM      | 8.404809 | 3.101008e-260| Phosphoribosylformylglycinamidine cyclo-ligase            |
+| EJCDLKNP_00587   | purH      | 8.340637 | 6.928812e-171| Bifunctional purine biosynthesis protein PurH             |
+| EJCDLKNP_00586   | purD      | 8.257291 | 1.311576e-182| Phosphoribosylamine--glycine ligase                       |
+| EJCDLKNP_00588   | purN      | 8.183691 | 1.139693e-262| Phosphoribosylglycinamide formyltransferase               |
 
-Where we see the same thing. The most biologically relevant differentially expressed genes are in the pur gene family. This is also in accordance with the broader literature, showing that purine synthesis is crucial for bacteria to grow in human serum. And in many cases, having the ability to synthesize nucleotides is also linked to virulence in other bacterial species. The authors propose that this pathway are among protentional targets for development of new antibiotics as it is vital for growth in the human bloodstream. 
+Where we see the same thing. The most biologically relevant differentially expressed genes are in the pur gene family. From the log2FC we can calculate that these genes are expressed between 2^8.183691=291 and 2^9.389864=671 times more in the serum condition than the BH condition.  
+
+This is also in accordance with the broader literature, showing that purine synthesis is crucial for bacteria to grow in human serum. And in many cases, having the ability to synthesize nucleotides is also linked to virulence in other bacterial species. The authors propose that this pathway are among protentional targets for development of new antibiotics as it is vital for growth in the human bloodstream. 
+
+If we instead sort the dataframe by both log2FC and padj the top 15 genes are:
+
+| Gene ID         | Gene Name | log2FC    | padj        | Functional Annotation                                  |
+|-----------------|-----------|-----------|-------------|--------------------------------------------------------|
+| EJCDLKNP_00533  | —         | 9.389864  | 0.10062093  | hypothetical protein                                   |
+| EJCDLKNP_00314  | gspA_1    | 7.454470  | 0.14034599  | General stress protein A                               |
+| EJCDLKNP_00317  | —         | 7.424159  | 0.14905973  | hypothetical protein                                   |
+| EJCDLKNP_02310  | dppE      | 7.329229  | 0.08386896  | Dipeptide-binding protein DppE                         |
+| EJCDLKNP_00315  | gspA_2    | 7.303975  | 0.16407970  | General stress protein A                               |
+| EJCDLKNP_02312  | oppB      | 7.147213  | 0.10507268  | Oligopeptide transport system permease protein OppB    |
+| EJCDLKNP_00668  | folT_1    | 6.970776  | 0.12251398  | Folate transporter FolT                                |
+| EJCDLKNP_02313  | dppC      | 6.640900  | 0.09920920  | Dipeptide transport system permease protein DppC       |
+| EJCDLKNP_02314  | oppD_2    | 6.421884  | 0.07855191  | Oligopeptide transport ATP-binding protein OppD        |
+| EJCDLKNP_02316  | —         | 6.419434  | 0.07883059  | IS200/IS605 family transposase ISEfa4                  |
+| EJCDLKNP_02315  | oppF_2    | 6.413264  | 0.08358524  | Oligopeptide transport ATP-binding protein OppF        |
+| EJCDLKNP_01553  | yclN      | 6.120752  | 0.11614826  | Petrobactin import system permease protein YclN        |
+| EJCDLKNP_00196  | lacC_1    | -6.051703 | 0.10482648  | Tagatose-6-phosphate kinase                            |
+| EJCDLKNP_01556  | yclQ      | 6.005511  | 0.08744946  | Petrobactin-binding protein YclQ                       |
+| EJCDLKNP_01554  | yclO      | 5.956161  | 0.09981891  | Petrobactin import system permease protein YclO        |
+
+Here it seems as stress response genes and transport system genes are also upregulated. Which would make sense in a more nutrient poor environment. The only downreuglated gene here is lacC_1, transcribing Tagatose-6-phosphate kinase. This enzyme is involved in the metabolic pathway of converting galactose 6-phosphate to pyruvate. And it would make sense that this is downregulated as there arent any galactose human serum or the human bloodstream. Maybe its downregulated in order to conserve as much energy as possible, or its very upregulated in the BH growth condition where galactose is plentyful, so the relative expression is very different.  
 
 In conclusion, i found a higher amount of differentially expressed genes than the study. But i did identify similar genes and genes from similar gene families as the most significant and biologically relevant to the study. 
