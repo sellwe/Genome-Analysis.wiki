@@ -8,7 +8,7 @@ For sequencing the sequencing of the E.faecium 745 bacteria, the authors of the 
 
 To assemble the genome of E.faecium i used two different assembly methods, Canu using the PacBio long reads, and SPAdes using the Nanopore long reads in combination with the Illumina short reads. I did not perform any preprocessing on the long reads, they are either raw or already processed for us. The preprocessing of the short reads are found in the previous chapter. After the assembly i used the Quast software in order to perform a quality check. The goal was to compare the two methods and choose which assembly to use in downstream analyses. 
 
-# PacBio long reads with Canu v2.2
+# PacBio long reads with Canu v2.2 assembly evaluation
 
 Quality from Quast: 
 
@@ -22,9 +22,9 @@ Quality from Quast:
 
 ![image](https://github.com/user-attachments/assets/42652095-9174-4ab3-a0de-785f725eb2bf)
 
-The quality looks good. I only got 10 contigs and the longest contig is 2762476 bp long, which is very close to the length of the chromosome in the study (2765010 bp), indicating a near complete assembly of the core genome. Mine might be longer due to repeats or difference in the assembly settings. From the nx graph we see that one plasmid might be 200 kbp bp long. The rest small contigs are under 100 kbp. 
+The quality looks good. I only got 10 contigs and the longest contig is 2762476 bp long, which is very close to the length of the chromosome in the study (2765010 bp), indicating a near complete assembly of the core genome. For this part of the assembly, the authors of the study also used an additional step using the Illumina short reads for polishing the Pacbio reads, using the BWA software which could explain our slight difference in assembly.  
 
-The N50 is also the same as the longest contig (2762476), which means that the longest contig is also the only ("shortest") contig required to sum up to 50% of the assembly. And the L50 = 1 indicate similarly that only 1 contig is needed to cover 50% of the genome.
+The N50 is the same as the longest contig (2762476), which means that the longest contig is also the only ("shortest") contig required to sum up to 50% of the assembly. And L50 = 1 indicate similarly that only 1 contig is needed to cover 50% of the genome.
 
 We can also look at the .tigInfo file from the assembly to see the lengths of the contigs:
 
@@ -36,9 +36,9 @@ As an additional evaluation step, this assembly was compared to a reference geno
 
 # Extra analysis: Genome assembly using Illumina/Nanopore
 
-## Illumina short reads + Nanopore long reads with SPAdes v.3.15.5, post trimming 
+## Illumina short reads + Nanopore long reads with SPAdes v.3.15.5 assembly evaluation 
 
-In the previous step i trimmed the Illumina short reads. 
+In the previous step i trimmed the Illumina short reads. I used these trimmed short reads together with the Nanopore long reads for assembly
 
 Quality from Quast: 
 
