@@ -1,6 +1,6 @@
-I ran BWA on the raw "pre-trimmed" RNA data and my Canu assembly in order to retain as many reads as possible as there was no quality benefits in trimming. 
+For read mapping i used the BWA software. It will map the forward and reverse reads for each sample to the assembly and produce .bam and .bam.bai files. The .bam files will together with the .gff file from Prokka be used for read counts in the next step.
 
-BWA will map the forward and reverse reads for each sample to the assembly and produce .bam and .bam.bai files. The .bam files will together with the .gff file from Prokka be used for read counts in the next step. 
+I ran BWA on the raw "pre-trimmed" Illumina RNA short read data, and my Canu assembled genome in order to retain as many reads as possible as there was no quality benefits in trimming. 
 
 ### RNA-seq Mapping statistics
 
@@ -15,7 +15,9 @@ I ran samtools stats and samtools coverage on the bam files to look at the quali
 | BH 73    | 27,392,308  | 27,018,957   | 98.63%   | 95.65%     | 202.04X    | 37.1        | 96.8%          | 0.450%     |
 | BH 74    | 24,827,942  | 24,482,454   | 98.61%   | 95.81%     | 202.08X    | 37.1        | 96.8%          | 0.469%     |
 
-Overall the mapping was very succesful. Nearly all of the reads were mapped in the 6 replicates, on average 98.65% of all RNA-reads were mapped to the genome. ~95% of the genes were covered across the contigs. The 5% of genes that were not mapped could be due to genes with extremely low expression numbers, or individual specific genes that were not present in my Canu reference assembly. The average depth was also around 175-202X which should be able to capture genes with low expression as well. The coverage and depth was higher for the chromosomal contig than the contigs representing the plasmids, which drug down the averages.  
+Overall the mapping was very succesful. Nearly all of the reads were mapped in the 6 replicates, on average 98.65% of all RNA-reads were mapped to the genome. ~95% of the genes were covered across the contigs, it was usually around 98% only for the chromosome (contig 1). The 5% of genes that were not mapped could be due to genes with extremely low expression numbers, or individual specific genes that were not present in my Canu reference assembly. As I suspect most of these belong to the plasmids, it would make sense as my assembly was previously shown to be incomplete for the plasmids.
+
+The average depth was also between 173-202X for the replicates across all of the contigs (the chromosome has a lot higher coverage). These depths should be able to capture genes with low expression as well. The coverage and depth was higher for the chromosomal contig than the contigs representing the plasmids, which drug down the averages.  
 
 The error rates were consistently low so there are no misalignments. The average Q-scores (Phred-scores) are consistently very high is almost the same for all replicates (37), indicating very low probability of the base calling being wrong. 
 
