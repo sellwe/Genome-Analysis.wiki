@@ -30,4 +30,4 @@ Percentage of genes with more than 10 counts:
 
 ![image](https://github.com/user-attachments/assets/c183740b-37bd-48b3-893b-5a890aefcaa9)
 
-For the differential expression analysis these will be filtered out to reduce noise. I will use a threshold of genes with minimum of 10 reads in at least three replicates, which is common practice. 
+For the differential expression analysis these will be filtered out. I will use a threshold of genes with minimum of 10 reads in at least three replicates, which is common practice in order to reduce noise. 
