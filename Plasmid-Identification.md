@@ -125,6 +125,6 @@ Some of plasmids was satisfactory captured (pl1, pl2 and pl4). The remaining pla
 
 ![image](https://github.com/user-attachments/assets/fdb400ef-0208-401c-8194-8171b0e96643)
 
-We see that tig 10 and 11 are unassembled. Perhaps some of the missing genes are located here but the software was unable to assemble these into contigs. What would have been an interesting follow up here is to mimick the study and use the Illumina short reads + Nanopore long reads with the SPAdes assembler to target these contigs specifically in order to get full plasmid coverage.  
+We see that tig 10 and 11 are unassembled. Perhaps some of the missing genes are located here but the software was unable to assemble these into contigs. What would have been an interesting follow up here is to mimick the study and use the Illumina short reads + Nanopore long reads with the SPAdes assembler to target these contigs specifically in order to get full plasmid coverage and then redo the plasmid identification step.  
 
 
