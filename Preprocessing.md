@@ -1,6 +1,6 @@
-DNA-short reads (Illumina short reads for the Illumina/Nanopore extra step). First i ran fastQC on the raw paired end Illumina reads for a quality check (forward and reverse). 
+In order to evaluate the quality of the Illumina DNA short reads for the Illumina/Nanopore extra step, i first ran FastQC on the raw paired end reads (forward and reverse). 
 
-Quality control Output from the .html files: 
+Raw quality control output from the .html files: 
 
 ![image](https://github.com/user-attachments/assets/45f60891-baba-4148-8f00-d92611f01c3d)
 
@@ -10,10 +10,9 @@ Quality control Output from the .html files:
 
 ![image](https://github.com/user-attachments/assets/a3f97aee-1c13-4c47-a4c4-515c2ccf5dbf)
 
+Both forward and reverse seem fine. The paired reads are 90 bp long ( Illumina sequencing length). There is 0 adapter content in either, no overrepresented sequence in either. The second file dips slightly into the yellow (<26 Phred score) for per base sequence quality, but both files still fulfill the Q20 standard. 
 
-Both of these seem fine. The paired reads are 90 bp long. There is 0 adapter content in either, no overrepresented sequence in either. The second file dips slightly into the yellow for per base sequence quality, but both fulfill the Q20 standard. 
-
-Even if the FastQC-files looked good i decided to perform trimming using Trimmomatic on them anyways, as this is common practice, and i want to perform the test for the sake of experience. 
+Even if the FastQC-files looked good i decided to perform trimming using Trimmomatic on them anyways, as this is common practice for increasing the quality, removing potential adapter content. I also want to perform the test for the sake of experience. 
 
 I ran trimmomatic first, then i ran fastqc again to see if there is any change in quality. For trimming with Trimmomatic i used the setting: SLIDINGWINDOW:4:20 MINLEN:50. It will look in a "sliding window" of 4 bp and trim the rest of that read if the window has a Phred score < 20. If the read is trimmed and the remaining reads is < 50, it will remove that read. 
 
