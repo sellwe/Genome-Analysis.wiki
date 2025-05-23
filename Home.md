@@ -4,7 +4,7 @@
 
 - [DNA Pre-processing (Extra step)](https://github.com/sellwe/Genome-Analysis/wiki/Preprocessing)
 
-- [Genome Assembly and evaluation (+Extra step)](https://github.com/sellwe/Genome-Analysis/wiki/Genome-Assembly)
+- [Genome Assembly and Evaluation (+Extra step)](https://github.com/sellwe/Genome-Analysis/wiki/Genome-Assembly)
 
 - [Gene Annotation](https://github.com/sellwe/Genome-Analysis/wiki/Gene-Annotation)
 
