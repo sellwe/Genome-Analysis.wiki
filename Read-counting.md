@@ -4,7 +4,7 @@ HTSeqs output will look something like:
 
 ![image](https://github.com/user-attachments/assets/7566fa25-0a48-4c22-a02c-1e283de3b82d)
 
-Giving the raw counts per gene. In order to visualize the distribution of reads I plotted histograms: 
+Giving the raw counts per gene. In order to visualize the distribution of reads per gene across all of the samples within each condition I plotted histograms in R: 
 
 ![image](https://github.com/user-attachments/assets/bcee0765-b617-4083-b17b-16520dc9627e)
 
