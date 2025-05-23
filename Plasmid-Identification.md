@@ -121,10 +121,10 @@ Partial coverage. Might be fragmented or underannotation
 
 Incomplete. Might be fragmented or underannotation. 
 
-Some of plasmids was satisfactory captured (pl1, pl2 and pl4). The remaining plasmids were correctly identified, but their coverage was lacking or overannotated compared to the GenBank entries. There might have been some miss-assembly where canu didnt put the fragments together into contigs properly. There are also a few contigs that were removed (contig 10 and 11 are "missing"). These might have information that would have complete the assortment. Prokka might also not have annotated these regions correctly. If we look back to the Canu .tigInfo file:
+Some of plasmids was satisfactory captured (pl1, pl2 and pl4). The remaining plasmids were correctly identified, but their coverage was lacking or overannotated compared to the GenBank entries. There might have been some miss-assembly where Canu didnt put the fragments together into contigs properly. There are also a few contigs that were removed (contig 10 and 11 are "missing"). These might have information that would have complete the assortment. Prokka might also not have annotated these regions correctly. If we look back to the Canu .tigInfo file:
 
 ![image](https://github.com/user-attachments/assets/fdb400ef-0208-401c-8194-8171b0e96643)
 
-We see that tig 10 and 11 are unassembled. Perhaps some of the missing genes are located here but the software was unable to assemble these into contigs. 
+We see that tig 10 and 11 are unassembled. Perhaps some of the missing genes are located here but the software was unable to assemble these into contigs. What would have been an interesting follow up here is to mimick the study and use the Illumina short reads + Nanopore long reads with the SPAdes assembler to target these contigs specifically in order to get full plasmid coverage.  
 
 
