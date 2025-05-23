@@ -32,6 +32,8 @@ We can also look at the .tigInfo file from the assembly to see the lengths of th
 
 I got 10 contigs in total, 1 is suspected to be the chromosome, the other 9 contigs indicate the plasmids or fragmented contigs. The study identified 6 plasmids in comparison. My additional 4 could be small repeats. Or, my reads might have broken the plasmids apart due to assembly settings. Maybe not enough scaffolding or polishing? I will later do plasmid identification to see if the assembly identified the same plasmids as the study. The authors of the study had 9 contigs they suspected as plasmids, and they used PCR-amplification, the Illumina short reads and NanoPore long reads in order to combine these contigs and close the gaps. 
 
+As an additional evaluation step, this assembly was compared to a reference genome seen in the "Comparative Genomics" section. 
+
 # Extra analysis: Genome assembly using Illumina/Nanopore
 
 ## Illumina short reads + Nanopore long reads with SPAdes v.3.15.5, post trimming 
