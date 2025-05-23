@@ -41,9 +41,9 @@ Sequence duplication levels being bad is common for RNA data as some transcripts
 
 Overrepresented sequences could also be due to difference in expression, but could also be adapters remaining. 
 
-As trimming is part of our assignment i will run the reads in Trimmomatic. Hopefully it will make them slightly better, but re-trimming should keep most of the reads the same. I used fairly strict trimming settings "ILLUMINACLIP:${ADAPTERS}:2:30:10 SLIDINGWINDOW:4:20 MINLEN:50". 
+As trimming is part of our assignment i will run the reads in Trimmomatic. Hopefully it will make them slightly better, but re-trimming should keep most of the reads the same. I used fairly strict trimming settings "ILLUMINACLIP:${ADAPTERS}:2:30:10 SLIDINGWINDOW:4:20 MINLEN:50". The sliding window and minlen settings are the same as for the DNA Illumina reads. The adapter settings will find and trim the adapters. It will allow for 2 mismatches in the adapter seed. If the adapter span both ends of the adapters (palindromes), trimmomatic will remove it as an adapter if the alignment score is above 30. For simple read ends the alignment threshold score for removal is 10. 
 
-I wouldnt say that the trimming made a huge difference (all of them are below, but a lot of scrolling).  When looking at the quality of the same sample before and after my trimming they still look very much the same. 
+All of the quality summaries post reads are found below (a lot of scrolling). When looking at the quality of the same sample before and after my trimming they still look very much the same, so I dont think this trimming made any difference. The same warnings still remain as well. 
 
 ## One example of the amount of discarded reads:
 
