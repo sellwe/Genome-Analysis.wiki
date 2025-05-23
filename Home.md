@@ -2,15 +2,13 @@
 
 # Analyses
 
-- [Pre-processing (Extra step)](https://github.com/sellwe/Genome-Analysis/wiki/Preprocessing)
+- [DNA Pre-processing (Extra step)](https://github.com/sellwe/Genome-Analysis/wiki/Preprocessing)
 
 - [Genome Assembly (+Extra step)](https://github.com/sellwe/Genome-Analysis/wiki/Genome-Assembly)
 
 - [Gene Annotation](https://github.com/sellwe/Genome-Analysis/wiki/Gene-Annotation)
 
-- [Comparative Genomics](https://github.com/sellwe/Genome-Analysis/wiki/Comparative-Genomics)
-
-- [Synteny Comparison](https://github.com/sellwe/Genome-Analysis/wiki/Synteny-Comparison)
+- [Comparative Genomics/Synteny](https://github.com/sellwe/Genome-Analysis/wiki/Comparative-Genomics)
 
 - [Plasmid Identification (Extra step)](https://github.com/sellwe/Genome-Analysis/wiki/Plasmid-Identification)
 
