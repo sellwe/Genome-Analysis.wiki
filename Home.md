@@ -6,9 +6,9 @@
 
 - [Genome Assembly (+Extra step)](https://github.com/sellwe/Genome-Analysis/wiki/Genome-Assembly)
 
-- [Gene Annotation](https://github.com/sellwe/Genome-Analysis/wiki/Gene-Annotation)
-
 - [Comparative Genomics/Synteny](https://github.com/sellwe/Genome-Analysis/wiki/Comparative-Genomics)
+
+- [Gene Annotation](https://github.com/sellwe/Genome-Analysis/wiki/Gene-Annotation)
 
 - [Plasmid Identification (Extra step)](https://github.com/sellwe/Genome-Analysis/wiki/Plasmid-Identification)
 
