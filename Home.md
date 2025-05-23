@@ -6,7 +6,7 @@
 
 - [Genome Assembly (+Extra step)](https://github.com/sellwe/Genome-Analysis/wiki/Genome-Assembly)
 
-- [Comparative Genomics/Synteny/Evaluation](https://github.com/sellwe/Genome-Analysis/wiki/Comparative-Genomics)
+- [Comparative Genomics](https://github.com/sellwe/Genome-Analysis/wiki/Comparative-Genomics)
 
 - [Gene Annotation](https://github.com/sellwe/Genome-Analysis/wiki/Gene-Annotation)
 
