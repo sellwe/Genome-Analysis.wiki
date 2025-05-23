@@ -1,4 +1,4 @@
-In order to do comparative genomics and evaluate synteny i compared my Canu assembled genome of E.faecium strain E745 against the following reference genome from E.faecium strain NCTC7171 using MUMmerplot. This will also serve as a step in assembly evaluation.  
+In order to do comparative genomics and evaluate synteny i compared my Canu assembled genome of E.faecium strain E745 against the following reference genome from E.faecium strain NCTC7171 using MUMmerplot. This will also serve as a step in the assembly evaluation.  
 https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_900447735.1/
 
 MUMerplot:
